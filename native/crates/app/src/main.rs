@@ -1488,8 +1488,8 @@ fn prepare_user_data(override_dir: Option<&str>) -> anyhow::Result<PathBuf> {
         (None, Some(portable)) => portable.join("user-data"),
         (None, None) => {
             let home = home_dir().context("HOME or USERPROFILE is not set")?;
-            // Artur: all user data lives in ~/.rscode, product.json `dataFolderName`.
-            let dir = home.join(".rscode");
+            // nightwire guarda sus datos aparte de rscode (igual que dataFolderName en product.json)
+            let dir = home.join(".nightwire");
             move_legacy_user_data(&home.join(".vsrustium"), &dir)?;
             dir
         }

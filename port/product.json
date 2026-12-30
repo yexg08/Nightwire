@@ -1,15 +1,14 @@
 {
-	"nameShort": "RSCode",
-	"nameLong": "RSCode",
-	"applicationName": "rscode",
-	"dataFolderName": ".rscode",
+	"nameShort": "Nightwire",
+	"nameLong": "Nightwire",
+	"applicationName": "nightwire",
+	"dataFolderName": ".nightwire",
 	"darwinBundleIdentifier": "com.rokartur.rscode",
 	"linuxDesktopName": "com.rokartur.rscode",
 	"linuxIconName": "rscode",
 	"urlProtocol": "rscode",
-	"updateUrl": "https://github.com/rokartur/rscode/releases",
-	"downloadUrl": "https://github.com/rokartur/rscode/releases/latest",
-	"releaseNotesUrl": "https://github.com/rokartur/rscode/releases",
+	"downloadUrl": "https://github.com/yexg08/Nightwire/releases/latest",
+	"releaseNotesUrl": "https://github.com/yexg08/Nightwire/releases",
 	"release": 6,
 	"extensionEnabledApiProposals": {
 		"mrleemurray.theme-2026": [
