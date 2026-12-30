@@ -170,6 +170,7 @@ pub(crate) use notebooks::notebook_cells;
 pub(crate) use backup_tracker::{backup_folders_in_use, empty_window_backup_folder};
 mod notifications_view;
 mod nightwire_mark;
+mod nightwire_tabs;
 mod nightwire_trace;
 mod panel;
 mod part_grid;

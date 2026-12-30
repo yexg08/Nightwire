@@ -719,12 +719,17 @@ impl Workbench {
             TabRow::Main { .. } => 4.,
         });
         let pill = pill_top.is_some();
+        // nightwire solo la fila principal lleva los marcos propios
+        let framed = !upper && !wrapped && self.nightwire_tabs();
         // connectedEditorTabs.css: the upper bar's tabs are 28px high, their label and icon 2px from the top.
         let content_top = match (pill_top, upper || wrapped) {
             (Some(top), _) => top,
             (None, true) => 2.,
+            (None, false) if framed => 6.,
             (None, false) => 3.5,
         };
+        // nightwire el candado y la insignia bajan lo mismo que el nombre
+        let framed_shift = if framed { 2.5 } else { 0. };
         // Compact sticky tabs show only the icon and no actions, shrink ones cut the label.
         let sticky_sizing = self.sticky_tab_width(index);
         let compact = matches!(sticky_sizing, Some(28. | 38.));
@@ -795,9 +800,9 @@ impl Workbench {
         };
         // textFileService.ts decorations: a read-only file's label ends in the lockSmall badge at 0.75 opacity. The
         // iconlabel.css `::after` font-size 90% (11.7px) wins over the decoration rule's 16px, which loads first.
-        let lock = readonly.then(|| self.icon("lock-small", 11.7, 11.7, foreground).mt(px(9.5)).ml(px(5.)).opacity(0.75));
+        let lock = readonly.then(|| self.icon("lock-small", 11.7, 11.7, foreground).mt(px(9.5 + framed_shift)).ml(px(5.)).opacity(0.75));
         // In a tab the badge sits right before the action's padding, without the list rows' 16px end margin.
-        let badge = badge.map(|badge| badge.debug_selector(move || format!("tab-badge-{index}")).mt(px(3.5)).mr(px(0.)).line_height(px(24.)));
+        let badge = badge.map(|badge| badge.debug_selector(move || format!("tab-badge-{index}")).mt(px(3.5 + framed_shift)).mr(px(0.)).line_height(px(24.)));
         // A sticky shrink tab's `.monaco-icon-label` holds the name, lock and badge with 5px after them and clips them, so the
         // name gives way to the badge first (the reference shows "1, U" alone in an 80px tab).
         let (label, lock, badge) = match sticky_sizing {
@@ -823,6 +828,8 @@ impl Workbench {
             (true, _) => None,
         }
         .unwrap_or(self.color("toolbar.hoverBackground"));
+        // nightwire sobre la activa el fondo del boton no puede ser el mismo de la pestana
+        let button_background = if framed && active { self.editor_part_border() } else { button_background };
         let action_icon_of = |name: &str| self.styled_icon(name, 20., 16., |icon| icon.text_color(action_foreground).when(!active, |icon| icon.group_hover(tab_group.clone(), |icon| icon.text_color(hover_foreground))));
         let close = div()
             .id(("close", index))
@@ -866,9 +873,10 @@ impl Workbench {
             .text_color(foreground)
             // GPUI lays text out before group hitboxes exist, so the label's hover color is the tab's own hover style.
             .when(!active && decoration_color.is_none() && !orphaned, |tab| tab.hover(move |tab| tab.text_color(hover_foreground)))
-            .when(!active && !upper && !pill, |tab| tab.child(self.inactive_tab_hover_fill(colors, last_pinned_border, tab_group.clone())))
+            .when(!active && !upper && !pill && !framed, |tab| tab.child(self.inactive_tab_hover_fill(colors, last_pinned_border, tab_group.clone())))
+            .when(!active && framed, |tab| tab.child(self.nightwire_tab_frame(false, colors, tab_group.clone())))
             .when_some(pill_top, |tab, top| tab.child(self.pill_tab_fill(active, colors, strokes, last_pinned_border, top, tab_group.clone()).debug_selector(move || format!("tab-pill-{index}"))))
-            .when(self.shows_tab_divider(index, active, row), |tab| {
+            .when(!framed && self.shows_tab_divider(index, active, row), |tab| {
                 // A pill's divider centers on its content box, inside the border-block.
                 let divider = self.tab_divider().when_some(pill_top, |divider, top| divider.top(px(top + 4.)).mt_0());
                 tab.child(divider.debug_selector(move || format!("tab-divider-{index}")))
@@ -929,6 +937,7 @@ impl Workbench {
                     (None, true) if matches!(row, TabRow::Upper { wrapped: true, .. }) => (4., 4.),
                     (None, true) if matches!(row, TabRow::Main { wrapped: true, .. }) => (4., 3.5),
                     (None, true) => (4., 6.5),
+                    (None, false) if framed => (8., 6.5),
                     (None, false) => (5.5, 6.5),
                 };
                 tab.child(div().absolute().top(px(close_top)).right(px(close_right)).when(!(active || dirty || sticky || close_focused), |close| close.opacity(0.).group_hover(tab_group.clone(), |close| close.opacity(1.))).child(close))
@@ -957,6 +966,10 @@ impl Workbench {
                 .when_some(strokes.custom_active_border_top, |fill, color| fill.border_t_1().border_color(color))
                 .when_some(active_border, |fill, color| fill.child(div().absolute().bottom_0().left(px(4.)).right(px(4.)).h(px(1.)).bg(color)));
             return slot().relative().child(fill).child(tab).children(drop_line);
+        }
+        // nightwire el marco propio reemplaza el relleno conectado y sus hombros
+        if framed {
+            return slot().relative().child(self.nightwire_tab_frame(true, colors, tab_group.clone())).child(tab).children(drop_line);
         }
         // The fill starts in the part's top border row; its caps and shoulders are cornerRadius-medium plus the stroke.
         // connectedEditorTabs.css `--modern-ui-connected-tab-active-background`, its hover variant while hovered.
