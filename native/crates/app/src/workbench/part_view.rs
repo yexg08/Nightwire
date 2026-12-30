@@ -193,6 +193,12 @@ impl Workbench {
             self.parts_drawn.insert(part, chrome);
         }
         self.parts_rendered.insert(part);
+        // nightwire cada parte vuelve a marcar su punta de la traza al repintarse
+        match part {
+            CachedPart::Grid(Part::SideBar) => self.trace_expire(&self.trace.row, cx),
+            CachedPart::Grid(Part::Editor) => self.trace_expire(&self.trace.tab, cx),
+            _ => {}
+        }
         let content = match part {
             CachedPart::Grid(Part::SideBar) => {
                 self.prepare_moved_view_panes(window, cx);

@@ -886,6 +886,8 @@ impl Workbench {
             })
             .children(lock)
             .children(badge)
+            // nightwire la pestana activa del grupo con foco es el destino de la traza
+            .when(active && !self.editor_groups.drawing_inactive && self.part_of_group(self.editors.id) == Some(super::editor_groups::MAIN_PART), |tab| tab.child(self.trace_tracker(self.trace.tab.clone())))
             .map(|tab| self.tab_drag_and_drop(tab, self.editors.id, bar, index, cx))
             .on_click(cx.listener(move |workbench, event: &gpui::ClickEvent, window, cx| {
                 // Enter or Space on the focused tab opens its editor with the focus.

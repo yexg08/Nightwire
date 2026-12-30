@@ -169,6 +169,7 @@ mod notebooks;
 pub(crate) use notebooks::notebook_cells;
 pub(crate) use backup_tracker::{backup_folders_in_use, empty_window_backup_folder};
 mod notifications_view;
+mod nightwire_trace;
 mod panel;
 mod part_grid;
 mod part_view;
@@ -667,6 +668,8 @@ pub struct Workbench {
     /// What `Workbench::render` reads first, notified to draw the Workbench again without its part views
     /// (`part_view::redraw_root`).
     root_ping: gpui::Entity<()>,
+    // nightwire puntas de la traza
+    trace: nightwire_trace::Trace,
     /// The part views drawn since the Workbench last drew, and, while it draws, those drawn before it: a part view
     /// not among them keeps its last frame, and what it drew then still shows (`part_view::part_drew`).
     parts_rendered: std::collections::HashSet<part_view::CachedPart>,
@@ -846,6 +849,8 @@ impl Render for Workbench {
             .capture_key_up(cx.listener(|workbench, event: &gpui::KeyUpEvent, window, cx| workbench.key_up(event, window, cx)))
             .on_key_down(cx.listener(Self::tab_key_down))
             .child(grid)
+            // nightwire la traza va sobre los paneles y debajo de menus y dialogos
+            .children(self.trace_overlay())
             // Linux, a frameless window: its edges resize it, under the overlays.
             .children(title_bar_style::resize_edges(window))
             .children(self.debug_toolbar(window, cx))
@@ -1114,6 +1119,7 @@ impl Workbench {
             part_views: HashMap::new(),
             parts_drawn: HashMap::new(),
             root_ping: cx.new(|_| ()),
+            trace: Default::default(),
             parts_rendered: Default::default(),
             parts_rendered_before: Default::default(),
             zen_mode: Default::default(),
@@ -2249,6 +2255,8 @@ impl Workbench {
         };
         // listWidget.ts: a selected row gets a 1px dotted listSelectionOutline (activeContrastBorder) inside it.
         let selection_outline = self.theme.color("contrastActiveBorder");
+        // nightwire archivo abierto para marcar su fila
+        let traced = self.active_editor_primary_path();
         let folder_name = tree.workspace.label();
         let file_icons = self.file_icons.as_ref();
         let has_file_icons = file_icons.is_some_and(FileIconTheme::has_file_icons);
@@ -2391,6 +2399,8 @@ impl Workbench {
                     row.relative().bg(selection).when_some(selection_foreground, |row, color| row.text_color(color)).children(outline)
                 })
                 .when(is_drop_target, |row| row.bg(drop_background))
+                // nightwire la fila del archivo abierto es el origen de la traza
+                .when(!sticky && !is_dir && traced.as_ref() == Some(&path), |row| row.relative().child(self.trace_tracker(self.trace.row.clone())))
                 .when_some(drop_line(index, &path).filter(|_| !sticky).zip(between_color), |row, (top, color)| {
                     let line = div().absolute().left_0().w_full().h(px(1.)).bg(color);
                     row.relative().child(if top { line.top_0() } else { line.bottom_0() })
