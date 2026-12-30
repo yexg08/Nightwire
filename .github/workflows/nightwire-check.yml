@@ -1,6 +1,7 @@
 name: Nightwire check
 
 # revisa que el codigo compile sin generar la app (mucho mas rapido que el build completo)
+# corre en Linux porque en los runners de Windows zig se cae al azar al construir libghostty
 on:
   workflow_dispatch:
 
@@ -17,17 +18,14 @@ defaults:
 
 jobs:
   check:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      # los parches de port/patches necesitan finales de linea LF
-      - run: git config --global core.autocrlf false && git config --global core.eol lf && git config --global core.longpaths true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
         with:
           upstream-mode: source
           build-exthost: false
           rust-cache-job: nightwire-check
-      # zig a veces se cae al construir libghostty asi que se reintenta (lo ya compilado se conserva)
-      - run: cargo check --release -p app --locked || cargo check --release -p app --locked || cargo check --release -p app --locked
+      - run: cargo check -p app --locked
         working-directory: native
