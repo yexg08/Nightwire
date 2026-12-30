@@ -28,5 +28,6 @@ jobs:
           upstream-mode: source
           build-exthost: false
           rust-cache-job: nightwire-check
-      - run: cargo check -p app --locked
+      # en perfil release como el build completo porque en debug zig se cae al construir libghostty
+      - run: cargo check --release -p app --locked
         working-directory: native
