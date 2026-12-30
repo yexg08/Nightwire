@@ -4,7 +4,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::time::Duration;
 
-use gpui::{Animation, AnimationExt, AnyElement, BorderStyle, Bounds, Context, IntoElement, ParentElement, PathBuilder, Pixels, Point, Rgba, ScrollHandle, Styled, Window, canvas, div, ease_out_quint, point, px, quad, size};
+use gpui::{Animation, AnimationExt, AnyElement, BorderStyle, Bounds, Context, IntoElement, LineCap, LineJoin, ParentElement, PathBuilder, PathStyle, Pixels, Point, Rgba, ScrollHandle, StrokeOptions, Styled, Window, canvas, div, ease_out_quint, point, px, quad, size};
 use serde_json::{Value, json};
 
 use super::Workbench;
@@ -30,10 +30,10 @@ pub(super) struct Trace {
 }
 
 #[derive(Clone, Copy)]
-struct Colors {
-    wire: Rgba,
-    fill: Rgba,
-    node: Rgba,
+pub(super) struct Colors {
+    pub(super) wire: Rgba,
+    pub(super) fill: Rgba,
+    pub(super) node: Rgba,
 }
 
 impl Workbench {
@@ -52,7 +52,16 @@ impl Workbench {
         self.setting(TRACE_SETTING) != Value::Bool(false)
     }
 
-    /// called before the part that holds an end draws again, an end it no longer paints drops the trace
+    /// los colores de la traza salen del tema activo
+    pub(super) fn trace_colors(&self) -> Colors {
+        Colors {
+            wire: self.color("focusBorder"),
+            fill: self.color("editor.background"),
+            node: self.color("activityBarBadge.background"),
+        }
+    }
+
+    /// called before the part that holds an end draws again (an end it no longer paints drops the trace)
     pub(super) fn trace_expire(&self, slot: &Rc<Slot>, cx: &mut Context<Self>) {
         slot.last.set(slot.now.take());
         let slot = slot.clone();
@@ -89,11 +98,7 @@ impl Workbench {
             return None;
         }
         let model_id = self.editors.active()?.model_id;
-        let colors = Colors {
-            wire: self.color("focusBorder"),
-            fill: self.color("editor.background"),
-            node: self.color("activityBarBadge.background"),
-        };
+        let colors = self.trace_colors();
         let trace = self.trace.clone();
         let tree = self.explorer.scroll.clone();
         let layer = div().absolute().top_0().left_0().size_full();
@@ -137,7 +142,7 @@ fn wire(trace: Trace, tree: ScrollHandle, colors: Colors, progress: f32) -> impl
                 point(end.x, lane + corner),
                 end,
             ];
-            stroke(window, &points, colors.wire, progress);
+            stroke(window, &points, colors.wire, progress, px(1.75));
             node(window, start, colors);
             if progress >= 1. {
                 node(window, end, colors);
@@ -150,10 +155,12 @@ fn wire(trace: Trace, tree: ScrollHandle, colors: Colors, progress: f32) -> impl
     .size_full()
 }
 
-fn stroke(window: &mut Window, points: &[Point<Pixels>], color: Rgba, progress: f32) {
+/// una polilinea redondeada pintada hasta `progress` de su largo
+pub(super) fn stroke(window: &mut Window, points: &[Point<Pixels>], color: Rgba, progress: f32, width: Pixels) {
     let length = |a: Point<Pixels>, b: Point<Pixels>| f32::from(b.x - a.x).hypot(f32::from(b.y - a.y));
     let mut left = points.windows(2).map(|pair| length(pair[0], pair[1])).sum::<f32>() * progress;
-    let mut builder = PathBuilder::stroke(px(1.75));
+    let options = StrokeOptions { line_width: f32::from(width), line_cap: LineCap::Round, line_join: LineJoin::Round, ..Default::default() };
+    let mut builder = PathBuilder::stroke(width).with_style(PathStyle::Stroke(options));
     builder.move_to(points[0]);
     for pair in points.windows(2) {
         let (a, b) = (pair[0], pair[1]);

@@ -169,6 +169,7 @@ mod notebooks;
 pub(crate) use notebooks::notebook_cells;
 pub(crate) use backup_tracker::{backup_folders_in_use, empty_window_backup_folder};
 mod notifications_view;
+mod nightwire_mark;
 mod nightwire_trace;
 mod panel;
 mod part_grid;
@@ -2560,6 +2561,10 @@ impl Workbench {
     /// The letterpress of an empty group, `size` wide (256px, 200px in a part of several groups): the RSCode logo
     /// in place of upstream's, in the fill and opacity of upstream's letterpress-*.svg for the theme kind.
     fn watermark(&self, size: f32) -> Div {
+        // nightwire el alto contraste conserva la marca original
+        if !self.theme.kind.is_high_contrast() {
+            return self.nightwire_mark(size);
+        }
         let color = match self.theme.kind {
             ThemeKind::Dark => gpui::black().opacity(0.3),
             ThemeKind::Light => gpui::black().opacity(0.1),
