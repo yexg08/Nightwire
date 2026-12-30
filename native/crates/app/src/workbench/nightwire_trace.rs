@@ -94,7 +94,7 @@ impl Workbench {
 
     /// the trace over the workbench, drawn again each time another file is opened
     pub(super) fn trace_overlay(&self) -> Option<AnyElement> {
-        if !self.trace_enabled() || !self.is_part_visible(Part::SideBar) ||self.side_bar_view != SideBarView::Explorer || self.arrangement().side_bar != Position::Left {
+        if !self.trace_enabled() || !self.is_part_visible(Part::SideBar) || self.side_bar_view != SideBarView::Explorer || self.arrangement().side_bar != Position::Left || self.drawer_moves_trace() {
             return None;
         }
         let model_id = self.editors.active()?.model_id;

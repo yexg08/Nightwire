@@ -55,6 +55,8 @@ pub(super) struct PartGrid {
     visible_editors: Option<Vec<u32>>,
     /// The highlight opacity of every sash in the window that is active or fading out, by element id.
     sash_highlights: RefCell<HashMap<ElementId, Transition<1>>>,
+    /// nightwire la animacion de las partes que se muestran u ocultan
+    pub(super) drawer: super::nightwire_drawer::Drawer,
 }
 
 /// `LayoutStateKeys`' visibility key of a part and its default; the side bar defaults to hidden in an empty window.
@@ -197,6 +199,10 @@ impl Workbench {
             return;
         }
         let was_hidden = !self.is_part_visible(part);
+        // nightwire solo los cambios pedidos se animan (arrastrar un borde o cambiar la ventana no)
+        if was_hidden != hidden {
+            self.drawer_start(part);
+        }
         if part == Part::Panel && hidden && self.is_panel_maximized() {
             self.toggle_maximized_panel(cx);
         }
@@ -572,12 +578,24 @@ impl Workbench {
         }
         self.sync_tree_views(cx);
         let mut section = div().relative().h(px(height)).flex_none();
+        // nightwire la rejilla ya esta en su sitio final y solo se interpola lo que se dibuja
+        let progress = self.part_grid.drawer.progress();
+        let mut shown = Vec::with_capacity(parts.len());
         for &(part, rect) in &parts {
             let [left, top, right, bottom] = if compact { [0.; 4] } else { card_margins(part, rect, &parts, arrangement, width, height, false) };
             let content = self.part_view(CachedPart::Grid(part), cx);
-            let [x, y, w, h] = rect;
-            section = section.child(div().absolute().left(px(x)).top(px(y)).w(px(w)).h(px(h)).flex().pl(px(left)).pt(px(top)).pr(px(right)).pb(px(bottom)).child(content));
+            let placed = self.part_grid.drawer.place(part, rect, arrangement, progress);
+            shown.push((part, placed.outer));
+            let card = |[x, y, w, h]: [f32; 4]| div().absolute().left(px(x)).top(px(y)).w(px(w)).h(px(h)).flex().pl(px(left)).pt(px(top)).pr(px(right)).pb(px(bottom));
+            section = match placed.inner {
+                None => section.child(card(placed.outer).child(content)),
+                Some(inner) => {
+                    let [x, y, w, h] = placed.outer;
+                    section.child(div().absolute().left(px(x)).top(px(y)).w(px(w)).h(px(h)).overflow_hidden().child(card(inner).child(content)))
+                }
+            };
         }
+        self.part_grid.drawer.remember(shown);
         // edgeScrollbar.ts: the margin and the card's 1px right border beside every outer right card, the editor's, a
         // side bar's or the panel's; in compact density only the border (the event target is then the `.part` itself).
         let outer_right = parts.iter().filter(|(_, [x, _, w, _])| x + w >= width - 0.5).map(|(_, [_, y, _, h])| (*y, y + h));
@@ -589,6 +607,7 @@ impl Workbench {
         let section = section
             .children(sashes.into_iter().map(|(sash, state, bounds)| self.part_sash(sash, state, bounds, cx)))
             .when(dragging, |section| section.child(self.part_sash_drag(cx)))
+            .when(progress.is_some(), |section| section.child(next_frame()))
             .child(self.gripper_activity(cx));
         section
     }
