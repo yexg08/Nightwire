@@ -1335,6 +1335,7 @@ impl Workbench {
         workbench.register_testing_commands();
         workbench.register_testing_peek_commands();
         workbench.register_menubar_commands();
+        workbench.register_trace_commands();
         // Keybindings resolve before the focused element sees the key, and with nothing focused too.
         let entity = cx.entity().downgrade();
         cx.intercept_keystrokes(move |event, window, cx| {

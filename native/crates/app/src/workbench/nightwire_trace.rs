@@ -5,10 +5,15 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use gpui::{Animation, AnimationExt, AnyElement, BorderStyle, Bounds, Context, IntoElement, ParentElement, PathBuilder, Pixels, Point, Rgba, ScrollHandle, Styled, Window, canvas, div, ease_out_quint, point, px, quad, size};
+use serde_json::{Value, json};
 
 use super::Workbench;
 use super::layout::{Part, Position};
 use super::search_view::SideBarView;
+use crate::commands::Outcome;
+
+/// la opcion que contribuye la extension de temas
+const TRACE_SETTING: &str = "nightwire.trace.enabled";
 
 /// where a traced element was painted, this frame and before its part drew again
 #[derive(Default)]
@@ -32,6 +37,21 @@ struct Colors {
 }
 
 impl Workbench {
+    /// el comando de la paleta que activa o quita la traza
+    pub(super) fn register_trace_commands(&mut self) {
+        self.commands.register("nightwire.toggleTrace", |workbench, _, _, cx| {
+            let enabled = workbench.trace_enabled();
+            workbench.update_setting(TRACE_SETTING, json!(!enabled));
+            cx.notify();
+            Outcome::done()
+        });
+    }
+
+    /// activa mientras la opcion no diga lo contrario
+    fn trace_enabled(&self) -> bool {
+        self.setting(TRACE_SETTING) != Value::Bool(false)
+    }
+
     /// called before the part that holds an end draws again, an end it no longer paints drops the trace
     pub(super) fn trace_expire(&self, slot: &Rc<Slot>, cx: &mut Context<Self>) {
         slot.last.set(slot.now.take());
@@ -65,7 +85,7 @@ impl Workbench {
 
     /// the trace over the workbench, drawn again each time another file is opened
     pub(super) fn trace_overlay(&self) -> Option<AnyElement> {
-        if !self.is_part_visible(Part::SideBar) || self.side_bar_view != SideBarView::Explorer || self.arrangement().side_bar != Position::Left {
+        if !self.trace_enabled() || !self.is_part_visible(Part::SideBar) ||self.side_bar_view != SideBarView::Explorer || self.arrangement().side_bar != Position::Left {
             return None;
         }
         let model_id = self.editors.active()?.model_id;

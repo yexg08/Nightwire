@@ -23,6 +23,23 @@
     "Better V Theme"
   ],
   "contributes": {
+    "commands": [
+      {
+        "command": "nightwire.toggleTrace",
+        "title": "Toggle Explorer Trace",
+        "category": "Nightwire"
+      }
+    ],
+    "configuration": {
+      "title": "Nightwire",
+      "properties": {
+        "nightwire.trace.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Draw the violet trace from the active file in the Explorer to its editor tab."
+        }
+      }
+    },
     "themes": [
       {
         "label": "Nightwire Traza",
