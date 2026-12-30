@@ -1,0 +1,32 @@
+name: Nightwire check
+
+# revisa que el codigo compile sin generar la app (mucho mas rapido que el build completo)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      # los parches de port/patches necesitan finales de linea LF
+      - run: git config --global core.autocrlf false && git config --global core.eol lf && git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          upstream-mode: source
+          build-exthost: false
+          rust-cache-job: nightwire-check
+      - run: cargo check -p app --locked
+        working-directory: native

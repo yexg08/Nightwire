@@ -25,6 +25,24 @@
   "contributes": {
     "themes": [
       {
+        "label": "Nightwire Traza",
+        "id": "Nightwire Traza",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nightwire-traza-theme.json"
+      },
+      {
+        "label": "Nightwire Traza Noche",
+        "id": "Nightwire Traza Noche",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nightwire-noche-theme.json"
+      },
+      {
+        "label": "Nightwire Traza Clara",
+        "id": "Nightwire Traza Clara",
+        "uiTheme": "vs",
+        "path": "./themes/nightwire-clara-theme.json"
+      },
+      {
         "label": "RSCode Cursor Dark",
         "id": "RSCode Cursor Dark",
         "uiTheme": "vs-dark",
@@ -60,6 +78,11 @@
         "uiTheme": "vs-dark",
         "path": "./themes/better-v-neon-night-theme.json"
       }
-    ]
+    ],
+    "configurationDefaults": {
+      "workbench.colorTheme": "Nightwire Traza",
+      "workbench.preferredDarkColorTheme": "Nightwire Traza",
+      "workbench.preferredLightColorTheme": "Nightwire Traza Clara"
+    }
   }
 }

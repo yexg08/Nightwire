@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es" data-theme="traza">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightwire: maqueta de interfaz</title>
+<link rel="icon" href="../port/nightwire.svg">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  /* los tres temas salen de los colores del icono (negro violeta blanco) */
+  :root, [data-theme="traza"] {
+    --void: #000000; --surface: #0c0a14; --raised: #19142e; --line: #282142;
+    --ink: #e8e4f6; --muted: #a29cbe; --faint: #86809f; --wire: #9d7cff; --node: #ffffff; --on-wire: #000000;
+    --s-key: #a98cff; --s-fn: #ffffff; --s-type: #cbbbff; --s-str: #86d3ff; --s-num: #f2a9ff; --s-com: #837da6;
+    --ok: #7ce3b0; --warn: #ffcf7a;
+  }
+  [data-theme="noche"] {
+    --void: #0b0718; --surface: #150f2a; --raised: #241a47; --line: #352a60;
+    --ink: #eeeaff; --muted: #b0a8d6; --faint: #8b83b4; --wire: #ad91ff; --node: #ffffff; --on-wire: #0b0718;
+    --s-key: #bca6ff; --s-fn: #ffffff; --s-type: #d9ccff; --s-str: #8fdcff; --s-num: #f7b6ff; --s-com: #948cbc;
+    --ok: #86eabb; --warn: #ffd68c;
+  }
+  [data-theme="clara"] {
+    --void: #ffffff; --surface: #f4f1ff; --raised: #e8e1ff; --line: #d8cff8;
+    --ink: #15101f; --muted: #554d73; --faint: #625b86; --wire: #6c43e0; --node: #15101f; --on-wire: #ffffff;
+    --s-key: #5b2fd6; --s-fn: #15101f; --s-type: #6d3fc0; --s-str: #0a5c8c; --s-num: #9a1f8f; --s-com: #625b86;
+    --ok: #0b6b45; --warn: #855300;
+  }
+  @theme inline {
+    --color-void: var(--void); --color-surface: var(--surface); --color-raised: var(--raised);
+    --color-line: var(--line); --color-ink: var(--ink); --color-muted: var(--muted); --color-faint: var(--faint);
+    --color-wire: var(--wire); --color-node: var(--node); --color-on-wire: var(--on-wire); --color-ok: var(--ok); --color-warn: var(--warn);
+    --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --font-code: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+    --ease-wire: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+</style>
+</head>
+<body class="h-screen overflow-hidden bg-void font-ui text-[13px] text-ink antialiased select-none">
+<a href="#editor" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-wire focus:px-3 focus:py-1 focus:text-on-wire">Saltar al editor</a>
+
+<div id="app" class="relative flex h-full flex-col">
+  <header class="grid h-12 shrink-0 grid-cols-[1fr_minmax(0,520px)_1fr] items-center gap-3 px-3">
+    <div class="flex items-center gap-2.5">
+      <svg viewBox="0 0 256 256" class="size-7" aria-hidden="true">
+        <rect width="256" height="256" rx="58" fill="#000" stroke="#282142" stroke-width="8"/>
+        <path d="M76 184V74L180 182V72" fill="none" stroke="#9d7cff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#000" stroke="#fff" stroke-width="12"><circle cx="76" cy="190" r="18"/><circle cx="180" cy="66" r="18"/></g>
+      </svg>
+      <span class="font-semibold tracking-tight">Nightwire</span>
+      <span class="hidden text-muted md:inline">main</span>
+    </div>
+    <button id="command" type="button" class="flex h-8 min-w-0 items-center gap-2 rounded-full border border-line bg-surface px-4 text-muted hover:border-wire hover:text-ink focus-visible:outline-2 focus-visible:outline-wire">
+      <svg data-icon="search" class="size-4 shrink-0"></svg>
+      <span class="truncate">Buscar archivos y comandos</span>
+      <kbd class="ml-auto font-ui text-[11px] text-faint">Ctrl P</kbd>
+    </button>
+    <div class="flex justify-end gap-5 pr-2 text-faint" aria-hidden="true">
+      <svg data-icon="minus" class="size-4"></svg><svg data-icon="stop" class="size-4"></svg><svg data-icon="close" class="size-4"></svg>
+    </div>
+  </header>
+
+  <div class="flex min-h-0 flex-1">
+    <!-- el bus reemplaza la barra de actividad -->
+    <nav aria-label="Vistas" class="relative flex w-14 shrink-0 flex-col items-center gap-3 pt-4 pb-3">
+      <span class="absolute top-0 bottom-6 left-1/2 w-px -translate-x-1/2 bg-line"></span>
+      <span id="bus-lit" class="absolute top-0 left-1/2 w-0.5 -translate-x-1/2 bg-wire transition-[height] duration-300 ease-wire motion-reduce:transition-none"></span>
+      <div id="views" class="contents"></div>
+      <button id="term-toggle" type="button" aria-label="Terminal (Ctrl J)" aria-pressed="false" title="Terminal (Ctrl J)" class="relative mt-auto grid size-10 place-items-center rounded-full border border-line bg-void text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-wire aria-pressed:border-wire aria-pressed:text-wire">
+        <svg data-icon="terminal" class="size-5"></svg>
+      </button>
+    </nav>
+
+    <aside id="side" class="w-60 shrink-0 overflow-hidden transition-[width] duration-300 ease-wire motion-reduce:transition-none">
+      <div class="flex h-full w-60 flex-col pt-3">
+        <h2 id="side-title" class="px-3 pb-2 text-sm font-semibold"></h2>
+        <div id="side-body" class="min-h-0 flex-1 overflow-y-auto pb-3"></div>
+      </div>
+    </aside>
+
+    <!-- canal por donde sube la traza -->
+    <div id="channel" class="w-6 shrink-0"></div>
+
+    <main id="main" class="flex min-w-0 flex-1 flex-col pr-2 pb-2">
+      <div id="tabs" role="tablist" aria-label="Archivos abiertos" class="mt-5 flex h-9 shrink-0 gap-1 overflow-x-auto [scrollbar-width:none]"></div>
+      <div class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl rounded-tl-none border border-line bg-void">
+        <div id="crumbs" class="flex h-7 shrink-0 items-center gap-1 px-4 text-xs text-faint"></div>
+        <div id="editor" tabindex="0" role="tabpanel" aria-label="Editor" class="min-h-0 flex-1 overflow-auto pb-8 font-code text-[13px] leading-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-wire"></div>
+        <div id="welcome" hidden class="grid min-h-0 flex-1 place-content-center justify-items-center gap-5 p-6 text-center">
+          <svg id="welcome-mark" viewBox="38 38 180 180" class="size-44" aria-hidden="true">
+            <path data-draw d="M76 184V74L180 182V72" fill="none" stroke="var(--wire)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="var(--void)" stroke="var(--node)" stroke-width="8"><circle cx="76" cy="190" r="17"/><circle cx="180" cy="66" r="17"/></g>
+          </svg>
+          <p class="text-muted">Abre un archivo desde el explorador o con <kbd class="rounded border border-line px-1.5 py-0.5 font-ui text-ink">Ctrl P</kbd></p>
+        </div>
+        <section id="term" aria-label="Terminal" inert class="h-0 shrink-0 overflow-hidden bg-surface transition-[height] duration-300 ease-wire motion-reduce:transition-none">
+          <div class="flex h-44 flex-col border-t border-line">
+            <div class="flex h-8 shrink-0 items-center gap-2 px-4 text-xs text-muted">
+              <span class="size-1.5 rounded-full bg-wire"></span>Terminal
+              <button id="term-close" type="button" aria-label="Cerrar terminal" class="ml-auto grid size-6 place-items-center rounded hover:bg-raised focus-visible:outline-2 focus-visible:outline-wire"><svg data-icon="close" class="size-3.5"></svg></button>
+            </div>
+            <div class="min-h-0 flex-1 overflow-auto px-4 pb-2 font-code text-xs leading-5 select-text">
+              <p class="text-muted">Actions, run 52702301403, paso smoke</p>
+              <p>handshake done, pid 9348</p>
+              <p><span class="text-ok">ok</span> git activates and opens the folder repository</p>
+              <p><span class="text-ok">ok</span> emmet activates</p>
+              <p><span class="text-ok">ok</span> an edit is saved to disk</p>
+              <p><span class="text-ok">ok</span> the tokenizer loads from the app root</p>
+              <p class="text-muted">smoke: exit 0</p>
+            </div>
+          </div>
+        </section>
+        <footer class="flex h-7 shrink-0 items-center gap-4 border-t border-line px-4 text-xs text-muted">
+          <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-ok"></span>Sin problemas</span>
+          <span id="position" class="ml-auto"></span>
+          <span id="language"></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <svg id="wires" class="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
+    <path id="trace" fill="none" stroke="var(--wire)" stroke-width="1.75" stroke-linejoin="round"/>
+    <path id="spark" fill="none" stroke="var(--node)" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+    <circle id="node-a" r="3.5" fill="var(--void)" stroke="var(--node)" stroke-width="1.5"/>
+    <circle id="node-b" r="3.5" fill="var(--void)" stroke="var(--node)" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<dialog id="palette" aria-label="Buscar archivos y comandos" class="mx-auto mt-2 mb-auto w-[min(560px,92vw)] overflow-hidden rounded-2xl border border-wire bg-surface p-0 text-ink shadow-[0_0_48px_-12px_var(--wire)] backdrop:bg-black/60">
+  <div class="flex h-11 items-center gap-2 border-b border-line px-4">
+    <svg data-icon="search" class="size-4 text-wire"></svg>
+    <input id="query" type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Buscar" placeholder="Archivo o comando" autocomplete="off" spellcheck="false" class="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-faint">
+    <kbd class="font-ui text-[11px] text-faint">Esc</kbd>
+  </div>
+  <ul id="results" role="listbox" class="max-h-80 overflow-y-auto p-1.5"></ul>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const ms = (value) => (still.matches ? 0 : value);
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+  // iconos de heroicons (outline 24)
+  const ICONS = {
+    search: 'm21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z',
+    files: 'M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z',
+    changes: 'M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z',
+    themes: 'M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z',
+    terminal: 'm6.75 7.5 3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z',
+    close: 'M6 18 18 6M6 6l12 12',
+    chevron: 'm8.25 4.5 7.5 7.5-7.5 7.5',
+    minus: 'M5 12h14',
+    stop: 'M5.25 7.5A2.25 2.25 0 0 1 7.5 5.25h9a2.25 2.25 0 0 1 2.25 2.25v9a2.25 2.25 0 0 1-2.25 2.25h-9a2.25 2.25 0 0 1-2.25-2.25v-9Z',
+  };
+  function paintIcons(root) {
+    root.querySelectorAll('svg[data-icon]').forEach((svg) => {
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.5');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="${ICONS[svg.dataset.icon]}"/>`;
+    });
+  }
+
+  // fragmentos reales del repo
+  const FILES = {
+    'main.rs': { path: 'native/crates/app/src/main.rs', lang: 'Rust', first: 1480, code: `/// \`os.homedir()\`: a Windows session started from Explorer has \`USERPROFILE\` but no \`HOME\`.
+pub(crate) fn home_dir() -> Option<PathBuf> {
+    std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from)
+}
+
+fn prepare_user_data(override_dir: Option<&str>) -> anyhow::Result<PathBuf> {
+    let dir = match (override_dir, portable::data()) {
+        (Some(dir), _) => PathBuf::from(dir),
+        (None, Some(portable)) => portable.join("user-data"),
+        (None, None) => {
+            let home = home_dir().context("HOME or USERPROFILE is not set")?;
+            // nightwire guarda sus datos aparte de rscode (igual que dataFolderName en product.json)
+            let dir = home.join(".nightwire");
+            move_legacy_user_data(&home.join(".vsrustium"), &dir)?;
+            dir
+        }
+    };
+    std::fs::create_dir_all(&dir).with_context(|| format!("creating {}", dir.display()))?;
+    Ok(dir)
+}` },
+    'log_levels.rs': { path: 'native/crates/app/src/output/log_levels.rs', lang: 'Rust', first: 28, code: `/// environmentService.argvResource: \`<portable>/argv.json\` in portable mode, else
+/// \`<home>/<product dataFolderName>/argv.json\`.
+pub fn argv_file(home: &Path) -> PathBuf {
+    match crate::portable::data() {
+        Some(portable) => portable.join("argv.json"),
+        None => home.join(".nightwire/argv.json"),
+    }
+}` },
+    'product.json': { path: 'port/product.json', lang: 'JSON', first: 1, code: `{
+  "nameShort": "Nightwire",
+  "nameLong": "Nightwire",
+  "applicationName": "nightwire",
+  "dataFolderName": ".nightwire",
+  "urlProtocol": "rscode",
+  "downloadUrl": "https://github.com/yexg08/Nightwire/releases/latest",
+  "releaseNotesUrl": "https://github.com/yexg08/Nightwire/releases",
+  "release": 6
+}` },
+    'nightwire.svg': { path: 'port/nightwire.svg', lang: 'SVG', first: 1, code: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="58" fill="#000000"/>
+  <path d="M76 184V74L180 182V72" fill="none" stroke="#9D7CFF" stroke-width="24"/>
+  <g fill="#000000" stroke="#FFFFFF" stroke-width="12">
+    <circle cx="76" cy="190" r="18"/>
+    <circle cx="180" cy="66" r="18"/>
+  </g>
+</svg>` },
+  };
+
+  const TREE = [
+    { name: 'native', open: true, children: [
+      { name: 'crates/app/src', open: true, children: [
+        { name: 'output', open: true, children: [{ name: 'log_levels.rs' }] },
+        { name: 'main.rs' },
+      ] },
+    ] },
+    { name: 'port', open: true, children: [{ name: 'nightwire.svg' }, { name: 'product.json' }] },
+  ];
+
+  const VIEWS = [
+    { id: 'files', label: 'Explorador' },
+    { id: 'search', label: 'Buscar' },
+    { id: 'changes', label: 'Cambios' },
+    { id: 'themes', label: 'Temas' },
+  ];
+
+  const THEMES = [
+    { id: 'traza', name: 'Traza', note: 'negro del icono' },
+    { id: 'noche', name: 'Traza noche', note: 'violeta profundo' },
+    { id: 'clara', name: 'Traza clara', note: 'blanco y violeta' },
+  ];
+
+  const state = { view: 'files', sideOpen: innerWidth >= 760, term: false, tabs: ['log_levels.rs', 'main.rs'], active: 'main.rs', line: 12 };
+
+  const clean = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const TOKEN = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|\b(pub|crate|fn|let|match|if|else|use|mod|struct|impl|for|in|return)\b|\b(\d+)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b([a-z_][a-z0-9_]*!?)(?=\()/g;
+  const KINDS = ['com', 'str', 'key', 'num', 'type', 'fn'];
+  function paint(line) {
+    let out = '';
+    let last = 0;
+    for (const match of line.matchAll(TOKEN)) {
+      const kind = KINDS[match.slice(1).findIndex((group) => group !== undefined)];
+      out += clean(line.slice(last, match.index)) + `<span class="text-(color:--s-${kind})">${clean(match[0])}</span>`;
+      last = match.index + match[0].length;
+    }
+    return out + clean(line.slice(last));
+  }
+
+  // ---------- traza (momento de movimiento 1) ----------
+  function route(animate) {
+    const parts = ['trace', 'spark', 'node-a', 'node-b'].map($);
+    const [trace, spark, nodeA, nodeB] = parts;
+    const tab = document.querySelector('[role="tab"][aria-selected="true"]');
+    parts.forEach((part) => { part.style.display = tab ? '' : 'none'; });
+    if (!tab) return;
+
+    const app = $('app').getBoundingClientRect();
+    const body = $('side-body').getBoundingClientRect();
+    const rowNode = state.sideOpen ? document.querySelector('[data-row-node="active"]') : null;
+    let row = rowNode ? rowNode.getBoundingClientRect() : null;
+    if (row && (row.top < body.top || row.bottom > body.bottom)) row = null;
+    const button = document.querySelector(`#views [data-view="${state.view}"]`).getBoundingClientRect();
+
+    const channel = $('channel').getBoundingClientRect();
+    const strip = $('tabs').getBoundingClientRect();
+    const box = tab.getBoundingClientRect();
+    const cx = channel.left + channel.width / 2 - app.left;
+    const tx = Math.max(cx + 18, Math.min(box.left + 22, strip.right - 12) - app.left);
+    const top = box.top - app.top;
+    const lane = top - 9;
+    const c = 7;
+
+    // sin fila visible nace en el canal (barra abierta) o junto al nodo del bus (barra cerrada)
+    const source = row ?? button;
+    const sy = source.top + source.height / 2 - app.top;
+    let sx = state.sideOpen ? cx : button.right - app.left;
+    if (row) sx = row.left + row.width / 2 - app.left;
+    const dir = lane < sy ? -1 : 1;
+    const start = sx === cx ? `M${cx} ${sy}` : `M${sx} ${sy}H${cx - c}L${cx} ${sy + dir * c}`;
+    const d = `${start}V${lane - dir * c}L${cx + c} ${lane}H${tx - c}L${tx} ${lane + c}V${top}`;
+
+    trace.setAttribute('d', d);
+    spark.setAttribute('d', d);
+    nodeA.setAttribute('cx', sx); nodeA.setAttribute('cy', sy);
+    nodeB.setAttribute('cx', tx); nodeB.setAttribute('cy', top);
+
+    const length = trace.getTotalLength();
+    trace.style.strokeDasharray = `${length}`;
+    trace.style.strokeDashoffset = '0';
+    if (!animate || still.matches) return;
+    spark.style.strokeDasharray = `26 ${length}`;
+    trace.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], { duration: 420, easing: EASE });
+    spark.animate([{ strokeDashoffset: 26, opacity: 1 }, { strokeDashoffset: -length, opacity: 0.2 }], { duration: 480, easing: EASE });
+    nodeB.animate([{ r: '0px' }, { r: '0px', offset: 0.7 }, { r: '5.5px', offset: 0.85 }, { r: '3.5px' }], { duration: 480 });
+  }
+
+  // ---------- barra lateral ----------
+  function renderViews() {
+    $('views').innerHTML = VIEWS.map((view) => `
+      <button type="button" data-view="${view.id}" aria-label="${view.label}" title="${view.label}" aria-pressed="${state.sideOpen && state.view === view.id}"
+        class="relative grid size-10 shrink-0 place-items-center rounded-full border border-line bg-void text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-wire aria-pressed:border-wire aria-pressed:bg-wire aria-pressed:text-on-wire">
+        <svg data-icon="${view.id}" class="size-5"></svg>
+      </button>`).join('');
+    paintIcons($('views'));
+    const current = document.querySelector('#views [aria-pressed="true"]');
+    $('bus-lit').style.height = current ? `${current.offsetTop}px` : '0px';
+  }
+
+  function treeRows(nodes, depth) {
+    return nodes.map((node) => {
+      const pad = `style="padding-left:${12 + depth * 14}px"`;
+      const base = 'flex h-7 w-full items-center gap-1.5 pr-2 text-left hover:bg-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-wire';
+      if (node.children) {
+        return `<button type="button" data-folder="${node.name}" aria-expanded="${node.open}" class="${base} text-muted" ${pad}>
+            <svg data-icon="chevron" class="size-3 shrink-0 ${node.open ? 'rotate-90' : ''}"></svg><span class="truncate">${node.name}</span>
+          </button>${node.open ? treeRows(node.children, depth + 1) : ''}`;
+      }
+      const active = node.name === state.active;
+      return `<button type="button" data-open="${node.name}" class="${base} ${active ? 'bg-raised text-ink' : 'text-muted'}" ${pad}>
+          <span class="w-3 shrink-0"></span><span class="truncate">${node.name}</span>
+          <span class="ml-auto size-2 shrink-0" ${active ? 'data-row-node="active"' : ''}></span>
+        </button>`;
+    }).join('');
+  }
+
+  function searchResults(query) {
+    if (!query) return '<p class="px-3 text-muted">Escribe para buscar en los archivos de la maqueta</p>';
+    const hits = Object.entries(FILES).flatMap(([name, file]) => file.code.split('\n')
+      .map((text, i) => ({ name, text: text.trim(), line: i }))
+      .filter((hit) => hit.text.toLowerCase().includes(query.toLowerCase())));
+    if (!hits.length) return '<p class="px-3 text-muted">Sin coincidencias, prueba con otra palabra</p>';
+    return hits.map((hit) => `<button type="button" data-open="${hit.name}" data-line="${hit.line}" class="block w-full px-3 py-1 text-left hover:bg-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-wire">
+        <span class="block truncate font-code text-xs">${clean(hit.text)}</span><span class="text-xs text-faint">${hit.name}, línea ${FILES[hit.name].first + hit.line}</span></button>`).join('');
+  }
+
+  function renderSide() {
+    const view = VIEWS.find((item) => item.id === state.view);
+    $('side').style.width = state.sideOpen ? '' : '0px';
+    $('side').inert = !state.sideOpen;
+    $('side-title').textContent = view.label;
+    const body = $('side-body');
+    if (state.view === 'files') body.innerHTML = treeRows(TREE, 0);
+    if (state.view === 'search') {
+      body.innerHTML = `<div class="px-3 pb-2"><input id="find" type="search" aria-label="Buscar en archivos" placeholder="Buscar en archivos" class="h-8 w-full rounded-lg border border-line bg-surface px-3 outline-none placeholder:text-faint focus:border-wire"></div><div id="hits">${searchResults('')}</div>`;
+      $('find').addEventListener('input', (event) => { $('hits').innerHTML = searchResults(event.target.value.trim()); });
+    }
+    if (state.view === 'changes') {
+      const changed = ['product.json', 'main.rs', 'log_levels.rs', 'nightwire.svg'];
+      body.innerHTML = `<p class="px-3 pb-3 text-muted">Sin cambios pendientes</p>
+        <p class="px-3 pb-1 font-semibold">Último commit</p>
+        <p class="px-3 pb-2 text-muted">Nightwire: nombre, logo y compilacion para Windows</p>
+        ${changed.map((name) => `<button type="button" data-open="${name}" class="flex h-7 w-full items-center gap-2 px-3 text-left text-muted hover:bg-raised hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-wire"><span class="size-1.5 rounded-full bg-warn"></span>${name}</button>`).join('')}`;
+    }
+    if (state.view === 'themes') {
+      body.innerHTML = THEMES.map((theme) => `
+        <button type="button" data-set-theme="${theme.id}" aria-pressed="${document.documentElement.dataset.theme === theme.id}"
+          class="mx-3 mb-2 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-xl border border-line p-3 text-left hover:border-wire focus-visible:outline-2 focus-visible:outline-wire aria-pressed:border-wire aria-pressed:bg-raised">
+          <span data-theme="${theme.id}" class="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-void"><span class="h-1 w-5 rounded-full bg-wire"></span></span>
+          <span><span class="block font-semibold">${theme.name}</span><span class="text-xs text-muted">${theme.note}</span></span>
+        </button>`).join('');
+    }
+    paintIcons(body);
+  }
+
+  // ---------- editor ----------
+  function renderTabs() {
+    $('tabs').innerHTML = state.tabs.map((name) => {
+      const active = name === state.active;
+      return `<div class="flex shrink-0 items-center rounded-t-lg border border-b-0 ${active ? 'border-wire bg-raised text-ink' : 'border-line text-muted hover:text-ink'}">
+          <button type="button" role="tab" aria-selected="${active}" data-open="${name}" class="h-full rounded-tl-lg pr-2 pl-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-wire">${name}</button>
+          <button type="button" data-close="${name}" aria-label="Cerrar ${name}" class="mr-1.5 grid size-6 place-items-center rounded hover:bg-line focus-visible:outline-2 focus-visible:outline-wire"><svg data-icon="close" class="size-3.5"></svg></button>
+        </div>`;
+    }).join('');
+    paintIcons($('tabs'));
+  }
+
+  function renderEditor() {
+    const file = FILES[state.active];
+    $('editor').hidden = !file;
+    $('welcome').hidden = Boolean(file);
+    $('crumbs').hidden = !file;
+    if (!file) {
+      $('position').textContent = '';
+      $('language').textContent = '';
+      return;
+    }
+    const lines = file.code.split('\n');
+    state.line = Math.min(state.line, lines.length - 1);
+    $('crumbs').innerHTML = file.path.split('/').map(clean).join('<svg data-icon="chevron" class="size-3"></svg>');
+    paintIcons($('crumbs'));
+    $('editor').innerHTML = lines.map((text, i) => {
+      const on = i === state.line;
+      return `<div data-code-line="${i}" class="flex min-w-max ${on ? 'bg-raised' : ''}">
+          <span class="w-14 shrink-0 text-right ${on ? 'text-ink' : 'text-faint'}">${file.first + i}</span>
+          <span class="grid w-7 shrink-0 place-items-center">${on ? '<span class="size-2 rounded-full border-[1.5px] border-node bg-wire"></span>' : ''}</span>
+          <span class="pr-6 whitespace-pre select-text">${paint(text) || ' '}</span>
+        </div>`;
+    }).join('');
+    $('position').textContent = `Línea ${file.first + state.line}`;
+    $('language').textContent = file.lang;
+  }
+
+  // ---------- acciones ----------
+  // repintar con innerHTML pierde el foco del teclado asi que se recupera por sus atributos
+  function keepFocus(paintAll) {
+    const old = document.activeElement;
+    const keys = old instanceof HTMLElement ? ['view', 'folder', 'open', 'close', 'setTheme'].filter((key) => key in old.dataset) : [];
+    const area = old?.closest('#views, #side-body, #tabs')?.id;
+    paintAll();
+    if (!keys.length || !area) return;
+    const attribute = (key) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+    const selector = keys.map((key) => `[data-${attribute(key)}="${old.dataset[key]}"]`).join('');
+    ($(area).querySelector(selector) ?? $(area).querySelector('button'))?.focus();
+  }
+
+  let sideShown = state.sideOpen;
+  function render(animate) {
+    keepFocus(() => {
+      renderViews();
+      renderSide();
+      renderTabs();
+      renderEditor();
+    });
+    if (sideShown === state.sideOpen || still.matches) {
+      sideShown = state.sideOpen;
+      route(animate);
+      return;
+    }
+    sideShown = state.sideOpen;
+    $('wires').style.visibility = 'hidden';
+    setTimeout(() => { $('wires').style.visibility = ''; route(true); }, 320);
+  }
+
+  // ---------- logo que se dibuja (momento de movimiento 3) ----------
+  function drawMark() {
+    const path = document.querySelector('#welcome-mark [data-draw]');
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = `${length}`;
+    path.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], { duration: ms(900), easing: EASE });
+  }
+
+  function openFile(name, line) {
+    if (!state.tabs.includes(name)) state.tabs.push(name);
+    state.active = name;
+    state.line = line ?? 0;
+    const search = $('find')?.value;
+    render(true);
+    if (search) {
+      $('find').value = search;
+      $('hits').innerHTML = searchResults(search);
+    }
+  }
+
+  function closeFile(name) {
+    const at = state.tabs.indexOf(name);
+    state.tabs.splice(at, 1);
+    if (state.active === name) state.active = state.tabs[Math.max(0, at - 1)] ?? null;
+    render(true);
+    if (!state.active) drawMark();
+  }
+
+  function setView(id) {
+    state.sideOpen = !(state.sideOpen && state.view === id);
+    state.view = id;
+    render(true);
+  }
+
+  function toggleSide() {
+    state.sideOpen = !state.sideOpen;
+    render(false);
+  }
+
+  // ---------- cajones (momento de movimiento 2) ----------
+  function toggleTerm() {
+    state.term = !state.term;
+    $('term').style.height = state.term ? '11rem' : '0px';
+    $('term').inert = !state.term;
+    $('term-toggle').setAttribute('aria-pressed', String(state.term));
+  }
+
+  function setTheme(id) {
+    document.documentElement.dataset.theme = id;
+    keepFocus(renderSide);
+    route(false);
+  }
+
+  const COMMANDS = () => [
+    ...Object.keys(FILES).map((name) => ({ label: name, hint: FILES[name].path, run: () => openFile(name) })),
+    { label: 'Mostrar u ocultar la terminal', hint: 'Ctrl J', run: toggleTerm },
+    { label: 'Mostrar u ocultar la barra lateral', hint: 'Ctrl B', run: toggleSide },
+    ...THEMES.map((theme) => ({ label: `Tema: ${theme.name}`, hint: theme.note, run: () => setTheme(theme.id) })),
+    { label: 'Cerrar todas las pestañas', hint: '', run: () => { state.tabs = []; state.active = null; render(false); drawMark(); } },
+  ];
+
+  let matches = [];
+  let cursor = 0;
+  function renderResults() {
+    const query = $('query').value.trim().toLowerCase();
+    matches = COMMANDS().filter((item) => `${item.label} ${item.hint}`.toLowerCase().includes(query));
+    cursor = Math.max(0, Math.min(cursor, matches.length - 1));
+    $('results').innerHTML = matches.length
+      ? matches.map((item, i) => `<li id="result-${i}" role="option" aria-selected="${i === cursor}" data-run="${i}" class="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 aria-selected:bg-wire aria-selected:text-on-wire">
+          <span class="shrink-0">${item.label}</span><span class="ml-auto truncate text-xs text-muted group-aria-selected:text-on-wire">${item.hint}</span></li>`).join('')
+      : '<li class="px-3 py-2 text-muted">Sin resultados</li>';
+    $('query').setAttribute('aria-activedescendant', matches.length ? `result-${cursor}` : '');
+    document.getElementById(`result-${cursor}`)?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openPalette() {
+    const dialog = $('palette');
+    if (dialog.open) return;
+    $('query').value = '';
+    cursor = 0;
+    renderResults();
+    dialog.showModal();
+    const height = dialog.offsetHeight;
+    const width = dialog.offsetWidth;
+    // la paleta se despliega desde el campo de arriba (solo alto ancho y opacidad)
+    dialog.animate([
+      { height: '34px', width: `${$('command').offsetWidth}px`, opacity: 0.4 },
+      { height: `${height}px`, width: `${width}px`, opacity: 1 },
+    ], { duration: ms(240), easing: EASE });
+  }
+
+  function runResult(index) {
+    const item = matches[index];
+    if (!item) return;
+    $('palette').close();
+    item.run();
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-view], [data-folder], [data-open], [data-close], [data-set-theme], [data-run], [data-code-line]');
+    if (!target) return;
+    const data = target.dataset;
+    if (data.view) setView(data.view);
+    else if (data.close) closeFile(data.close);
+    else if (data.open) openFile(data.open, data.line ? Number(data.line) : undefined);
+    else if (data.setTheme) setTheme(data.setTheme);
+    else if (data.run) runResult(Number(data.run));
+    else if (data.codeLine) { state.line = Number(data.codeLine); renderEditor(); }
+    else if (data.folder) {
+      const find = (nodes) => nodes.flatMap((node) => (node.children ? [node, ...find(node.children)] : []));
+      const folder = find(TREE).find((node) => node.name === data.folder);
+      folder.open = !folder.open;
+      keepFocus(renderSide);
+      route(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    if (event.ctrlKey && key === 'p') { event.preventDefault(); openPalette(); }
+    else if (event.ctrlKey && key === 'j') { event.preventDefault(); toggleTerm(); }
+    else if (event.ctrlKey && key === 'b') { event.preventDefault(); toggleSide(); }
+  });
+
+  $('query').addEventListener('input', () => { cursor = 0; renderResults(); });
+  $('query').addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      cursor = (cursor + step + matches.length) % Math.max(1, matches.length);
+      renderResults();
+    }
+    if (event.key === 'Enter') { event.preventDefault(); runResult(cursor); }
+  });
+  $('palette').addEventListener('click', (event) => { if (event.target === $('palette')) $('palette').close(); });
+  $('command').addEventListener('click', openPalette);
+  $('term-toggle').addEventListener('click', toggleTerm);
+  $('term-close').addEventListener('click', toggleTerm);
+  $('side-body').addEventListener('scroll', () => route(false));
+  $('tabs').addEventListener('scroll', () => route(false));
+
+  paintIcons(document);
+  render(false);
+  // la traza sigue a los paneles mientras cambian de tamaño
+  const follow = new ResizeObserver(() => route(false));
+  [$('side'), $('main'), $('editor')].forEach((element) => follow.observe(element));
+  // primer trazado cuando tailwind ya aplico las clases
+  addEventListener('load', () => setTimeout(() => render(true), 250));
+</script>
+</body>
+</html>

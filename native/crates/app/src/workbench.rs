@@ -327,13 +327,14 @@ use std::collections::HashMap;
 use std::ops::Range;
 use std::path::PathBuf;
 use std::rc::Rc;
+use std::time::Duration;
 use std::sync::{Arc, Mutex};
 
 use config::service::Settings;
 use config::workspace::Workspace;
 use storage::Storage;
 
-use gpui::{ClickEvent, Context, Div, DragMoveEvent, ExternalPaths, FocusHandle, FontFeatures, FontWeight, MouseButton, MouseDownEvent, MouseUpEvent, Rgba, Stateful, Task, Window, canvas, div, point, prelude::*, px, rgb, svg, transparent_black};
+use gpui::{Animation, AnimationExt, ClickEvent, Context, Div, DragMoveEvent, ExternalPaths, FocusHandle, FontFeatures, FontWeight, MouseButton, MouseDownEvent, MouseUpEvent, Rgba, Stateful, Task, Window, canvas, div, ease_out_quint, point, prelude::*, px, rgb, svg, transparent_black};
 use serde_json::Value;
 
 use crate::commands::Commands;
@@ -2012,6 +2013,25 @@ impl Workbench {
         items.sort_by_key(|(id, _)| order.iter().position(|(other, _)| other == id));
         // floatingPanels.css and activitybarPart.ts: compact density narrows the lane to 4px and the item gap to 4px.
         let compact = self.compact_density();
+        let gap = if compact { 4. } else { 8. };
+        let menu = self.activity_bar_compact_menu(window, cx);
+        // nightwire el bus se enciende desde arriba hasta el nodo de la vista abierta
+        let current = match self.side_bar_view {
+            SideBarView::Contributed(id) | SideBarView::Generated(id) => Some(id),
+            SideBarView::Testing => Some("workbench.view.testing"),
+            view => side_bar::VIEW_CONTAINERS.into_iter().find(|&(_, _, _, _, shown)| shown == Some(view)).map(|(_, _, _, command, _)| command),
+        };
+        let lit = current.filter(|_| self.side_bar_visible()).and_then(|id| items.iter().position(|(command, _)| *command == id)).map(|index| {
+            let above = if compact { 1. } else { 3. } + if menu.is_some() { 36. + gap } else { 0. };
+            let height = above + index as f32 * (36. + gap) + 18.;
+            let line = div().w(px(2.)).h(px(height)).bg(self.color("modernActivityBarItem.activeBackground"));
+            let holder = div().absolute().top_0().left_0().w_full().flex().justify_center();
+            match self.is_motion_reduced() {
+                true => holder.child(line),
+                false => holder.child(line.with_animation(("activity-bus", index), Animation::new(Duration::from_millis(300)).with_easing(ease_out_quint()), move |line, delta| line.h(px(height * delta)))),
+            }
+        });
+        let rail = div().absolute().top_0().bottom(px(44.)).left_0().w_full().flex().justify_center().child(div().w(px(1.)).h_full().bg(self.color("activityBar.border")));
         div()
             .w(px(if compact { 40. } else { 44. }))
             .flex()
@@ -2031,8 +2051,11 @@ impl Workbench {
                     .when(self.side_bar_visible() && !left, |bar| bar.rounded_r(px(8.)))
                     .when(!self.side_bar_visible(), |bar| bar.rounded(px(8.))),
             })
+            // nightwire la linea va antes que los nodos para quedar detras de ellos
+            .child(rail)
+            .children(lit)
             .child(
-                div().w_full().flex().flex_col().gap(px(if compact { 4. } else { 8. })).children(self.activity_bar_compact_menu(window, cx)).child(self.action_bar(
+                div().w_full().flex().flex_col().gap(px(gap)).children(menu).child(self.action_bar(
                     "activity",
                     true,
                     div()
@@ -2092,7 +2115,7 @@ impl Workbench {
     /// The checked view: a 32px rounded indicator behind the icon (activityaction.css); High Contrast
     /// hides it and outlines the item in contrastActiveBorder instead (menuActivityBar.css `.hc-black, .hc-light`).
     fn active_view_icon(&self, name: &str) -> Div {
-        let indicator = div().absolute().top(px(2.)).left(px(2.)).size(px(32.)).rounded(px(4.));
+        let indicator = div().absolute().top(px(2.)).left(px(2.)).size(px(32.)).rounded_full();
         let indicator = if self.theme.kind.is_high_contrast() {
             indicator.when_some(self.theme.color("contrastActiveBorder"), |indicator, outline| indicator.border_1().border_color(outline))
         } else {
@@ -2113,7 +2136,8 @@ impl Workbench {
     fn inactive_view_icon(&self, name: &str, foreground: Rgba) -> Div {
         let hover_background = self.color("modernActivityBarItem.hoverBackground");
         let hover_foreground = self.foreground_or("modernActivityBarItem.hoverForeground");
-        let indicator = div().absolute().top(px(2.)).left(px(2.)).size(px(32.)).rounded(px(4.)).group_hover(ACTIVITY_ITEM_GROUP, |indicator| indicator.bg(hover_background));
+        // nightwire cada vista es un nodo redondo que tapa la linea del bus
+        let indicator = div().absolute().top(px(2.)).left(px(2.)).size(px(32.)).rounded_full().border_1().border_color(self.color("activityBar.border")).bg(self.color("modernActivityBar.background")).group_hover(ACTIVITY_ITEM_GROUP, |indicator| indicator.bg(hover_background));
         let icon = self.styled_icon(name, 36., 24., |icon| icon.text_color(foreground).group_hover(ACTIVITY_ITEM_GROUP, |icon| icon.text_color(hover_foreground)));
         div().relative().child(indicator).child(icon)
     }

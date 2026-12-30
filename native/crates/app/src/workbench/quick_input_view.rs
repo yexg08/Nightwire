@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use gpui::{
     Animation, AnimationExt, AnyElement, App, Bounds, BoxShadow, ClickEvent, DispatchPhase, Context, Div, FocusHandle, FontWeight, HighlightStyle, ListAlignment, ListOffset, ListState,
-    MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point, Rgba, Stateful, StyledText, Subscription, Task, Window, canvas, div, list, point, prelude::*, px, rgba,
+    MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point, Rgba, Stateful, StyledText, Subscription, Task, Window, canvas, div, ease_out_quint, list, point, prelude::*, px, rgba,
 };
 use serde_json::Value;
 
@@ -474,8 +474,13 @@ impl Workbench {
             // The quick widget's element takes the focus from the widget's own handle, so focus inside it keeps it shown.
             .when(input.kind == Kind::Widget, |widget| widget.track_focus(&self.quick_inputs.focus).children(self.icon_picker_quick_widget(width, window, cx)));
         // quickInput.css: the open and close animations are `.modern-ui.monaco-enable-motion` ones.
-        if frosted || self.is_motion_reduced() {
+        if self.is_motion_reduced() {
             return interactive.then(|| widget.into_any_element());
+        }
+        // nightwire la paleta baja desde el centro de comandos aun con el cristal (que no tiene cierre animado)
+        if frosted {
+            let entrance = widget.with_animation(("quick-input-drop", self.quick_inputs.opened), Animation::new(Duration::from_millis(240)).with_easing(ease_out_quint()), move |widget, delta| widget.opacity(delta).top(px(top - 10. * (1. - delta))));
+            return Some(entrance.into_any_element());
         }
         // GPUI has no element transforms, so the open (250ms) and close (150ms) animations fade without their 0.97/0.99 scale.
         let ease = |t: f32| 1. - (1. - t).powi(4);
