@@ -205,7 +205,7 @@ impl Workbench {
             let outer_left = self.part_at_left_edge(super::layout::Part::Editor);
             return self.compact_card_strokes("editor.border", [false, true, true, outer_left], outer_left);
         }
-        div().absolute().inset(px(-1.)).border_1().rounded(px(8.)).border_color(self.editor_part_border())
+        div().absolute().inset(px(-1.)).border_1().rounded(px(8.)).border_color(self.nightwire_card_border())
     }
 
     /// editorBorder.css `.floating-panels .part.editor`; connectedEditorTabs.css takes `modernPanel.border` in high contrast.
@@ -276,7 +276,7 @@ impl Workbench {
     }
 
     /// editorGroupView.ts `titleHeight.offset`: the height of the title's tabs, without the breadcrumbs under them.
-    fn editor_title_offset(&self, show_tabs: &str) -> f32 {
+    pub(super) fn editor_title_offset(&self, show_tabs: &str) -> f32 {
         match show_tabs {
             "multiple" => match self.wrapped_title_height(self.editors.id) {
                 Some(height) => height,
@@ -2473,6 +2473,8 @@ impl Workbench {
         let word_highlights: Vec<_> = visible_model_lines.filter(|_| !stacked || focused).map_or_else(Vec::new, |(start, end)| {
             editor.highlights.iter().filter(|(line, _)| (start..=end).contains(line)).collect()
         });
+        // nightwire fila del cursor principal donde va el nodo de la traza
+        let node_line = (focused && line_highlight && self.nightwire_chrome()).then(|| editor.head_view_line(0));
         let drawn = range
             .map(|view_line| {
                 let segment = editor.segment(view_line);
@@ -2950,7 +2952,10 @@ impl Workbench {
                             .children(self.edit_setting_glyph(editor, index, metrics.glyph_margin_width(), metrics.line_height, edit_setting_line, cx)),
                     )
                     .child(self.gutter_mouse(number, index, cx))
-                    .child(self.fold_control(index, collapsed, metrics, fold_control_color, fold_controls, cx))
+                    .child(self.fold_control(index, collapsed, metrics, fold_control_color, fold_controls, cx).children(
+                        // nightwire el nodo se aparta cuando se ve la flecha de plegar
+                        (node_line == Some(view_line) && (collapsed.is_none() || (collapsed == Some(false) && fold_controls < 0.05))).then(|| self.nightwire_line_node(metrics.decorations_width, metrics.line_height)),
+                    ))
                     // Over the lane: a comment glyph's press is its own, not one on the content (mouseTarget.ts `.cldr`).
                     .children(self.quick_diff_glyph(editor, index, metrics, cx))
                     .children(self.comment_glyph(editor, index, metrics, cx))

@@ -251,9 +251,14 @@ impl Workbench {
             .flex()
             .items_center()
             .on_click(cx.listener(|workbench, _, window, cx| drop(workbench.execute_command("workbench.actions.view.toggleProblems", Vec::new(), window, cx))));
-        for (index, (icon, count)) in counts.iter().enumerate() {
-            let separator = if index + 1 < counts.len() { " " } else { "" };
-            item = item.child(self.status_item_icon(icon, 16., foreground)).child(format!(" {}{separator}", pack_number(*count)));
+        // nightwire sin problemas basta un punto verde
+        if self.nightwire_chrome() && stats.errors == 0 && stats.warnings == 0 && stats.infos == 0 {
+            item = item.child(self.nightwire_calm_problems());
+        } else {
+            for (index, (icon, count)) in counts.iter().enumerate() {
+                let separator = if index + 1 < counts.len() { " " } else { "" };
+                item = item.child(self.status_item_icon(icon, 16., foreground)).child(format!(" {}{separator}", pack_number(*count)));
+            }
         }
         self.status_item_hover(item, None).child(self.hover_target("status.problems", HoverContent::Text(markers_tooltip(stats)), HoverOptions::status_bar()))
     }

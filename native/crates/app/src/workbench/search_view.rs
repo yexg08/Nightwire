@@ -552,7 +552,7 @@ impl Workbench {
             .pl(px(6.))
             .pr(px(2.))
             .border_1()
-            .rounded(px(4.))
+            .rounded(self.nightwire_radius(4.))
             .bg(self.color("input.background"))
             .border_color(border)
             .text_color(self.foreground_or("input.foreground"))

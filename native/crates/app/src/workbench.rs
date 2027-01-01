@@ -169,9 +169,11 @@ mod notebooks;
 pub(crate) use notebooks::notebook_cells;
 pub(crate) use backup_tracker::{backup_folders_in_use, empty_window_backup_folder};
 mod notifications_view;
+mod nightwire_chrome;
 mod nightwire_drawer;
 mod nightwire_mark;
 mod nightwire_tabs;
+mod nightwire_themes;
 mod nightwire_trace;
 mod panel;
 mod part_grid;
@@ -673,6 +675,8 @@ pub struct Workbench {
     root_ping: gpui::Entity<()>,
     // nightwire puntas de la traza
     trace: nightwire_trace::Trace,
+    // nightwire tarjeta de temas abierta desde el bus
+    nightwire_themes_open: bool,
     /// The part views drawn since the Workbench last drew, and, while it draws, those drawn before it: a part view
     /// not among them keeps its last frame, and what it drew then still shows (`part_view::part_drew`).
     parts_rendered: std::collections::HashSet<part_view::CachedPart>,
@@ -854,6 +858,7 @@ impl Render for Workbench {
             .child(grid)
             // nightwire la traza va sobre los paneles y debajo de menus y dialogos
             .children(self.trace_overlay())
+            .children(self.nightwire_themes_card(cx))
             // Linux, a frameless window: its edges resize it, under the overlays.
             .children(title_bar_style::resize_edges(window))
             .children(self.debug_toolbar(window, cx))
@@ -1123,6 +1128,7 @@ impl Workbench {
             parts_drawn: HashMap::new(),
             root_ping: cx.new(|_| ()),
             trace: Default::default(),
+            nightwire_themes_open: false,
             parts_rendered: Default::default(),
             parts_rendered_before: Default::default(),
             zen_mode: Default::default(),
@@ -1670,7 +1676,8 @@ impl Workbench {
             .h(px(24.))
             .pl(px(8.))
             .border_1()
-            .rounded(px(6.))
+            // nightwire el buscador en forma de pildora
+            .map(|center| if self.nightwire_chrome() { center.rounded_full() } else { center.rounded(px(6.)) })
             .bg(self.color(if self.command_center_debugging() { "commandCenter.debuggingBackground" } else { "commandCenter.background" }))
             .border_color(self.color(if active { "commandCenter.border" } else { "commandCenter.inactiveBorder" }))
             .text_color(if active { self.color("commandCenter.foreground") } else { foreground })
@@ -1686,6 +1693,13 @@ impl Workbench {
                     .child(actions.flex_1().min_w_0().overflow_hidden())
                     .child(div().debug_selector(|| "command-center-spacer".into()).px(px(8.)).opacity(0.5).child(self.icon("circle-small-filled", 16., 16., self.color("commandCenter.foreground"))))
                     .child(div().debug_selector(|| "command-center-label".into()).flex_1().min_w_0().child(div().pl(px(8.)).child(self.command_center_label()))),
+                // nightwire lupa a la izquierda y atajo a la derecha
+                None if self.nightwire_chrome() => center
+                    .pr(px(10.))
+                    .gap(px(8.))
+                    .child(self.icon("search", 14., 14., self.color("disabledForeground")))
+                    .child(div().debug_selector(|| "command-center-label".into()).flex_1().min_w_0().overflow_hidden().whitespace_nowrap().child(self.command_center_label()))
+                    .children(self.nightwire_search_hint()),
                 None => center.child(div().debug_selector(|| "command-center-label".into()).min_w_0().overflow_hidden().whitespace_nowrap().child(self.command_center_label())),
             })
             .child(self.hover_target("command-center", HoverContent::Text(self.command_center_tooltip()), HoverOptions::instant()))
@@ -2041,7 +2055,10 @@ impl Workbench {
                 false => holder.child(line.with_animation(("activity-bus", index), Animation::new(Duration::from_millis(300)).with_easing(ease_out_quint()), move |line, delta| line.h(px(height * delta)))),
             }
         });
-        let rail = div().absolute().top_0().bottom(px(44.)).left_0().w_full().flex().justify_center().child(div().w(px(1.)).h_full().bg(self.color("activityBar.border")));
+        // nightwire temas y terminal cuelgan al final del bus
+        let nodes = self.nightwire_bus_nodes(hover, window, cx);
+        let nodes_height = nodes.len() as f32 * (36. + gap);
+        let rail = div().absolute().top_0().bottom(px(44. + nodes_height)).left_0().w_full().flex().justify_center().child(div().w(px(1.)).h_full().bg(self.color("activityBar.border")));
         div()
             .w(px(if compact { 40. } else { 44. }))
             .flex()
@@ -2079,7 +2096,7 @@ impl Workbench {
             )
             .map(|bar| self.with_bar_end_drop("activity", bar, layout::Part::SideBar, cx))
             .on_mouse_down(MouseButton::Right, cx.listener(|workbench, event: &MouseDownEvent, window, cx| workbench.show_activity_bar_context_menu(event.position, window, cx)))
-            .child(self.action_bar("global-activity", true, div().child(self.action_bar_item("global-activity", "manage",
+            .child(self.action_bar("global-activity", true, div().flex().flex_col().items_center().gap(px(gap)).children(nodes).child(self.action_bar_item("global-activity", "manage",
                 self.icon(self.manage_activity_icon(), 36., 24., self.activity_item_foreground("global-activity", "manage", window, cx))
                     .id("manage")
                     .role(gpui::Role::Button)
@@ -2630,6 +2647,8 @@ impl Workbench {
                 let radius = px(if is_tahoe_or_newer() { 16. } else { 10. });
                 bar.child(div().absolute().inset_0().border_1().rounded_bl(radius).rounded_br(radius).border_color(border))
             })
+            // nightwire la capsula va detras de los elementos
+            .children(self.nightwire_status_frame(matches_shell))
             .child(self.status_bar_side(left).h(px(height - 4.)))
             .child(self.status_bar_side(right).h(px(height - 4.)))
             .children(self.status_bar_edge_corners(matches_shell, window).map(|corners| status_bar_edge_corner_masks(corners, background)))

@@ -1016,7 +1016,8 @@ impl Workbench {
             .when(floating, |card| match self.compact_density() {
                 // editorBorder.css: a compact editor has no left border unless it meets the window's left edge.
                 true => card.border_t_1().border_r_1().border_b_1().when(self.part_at_left_edge(super::layout::Part::Editor), |card| card.border_l_1()).border_color(gpui::transparent_black()),
-                false => card.border_1().rounded(px(super::editor_view::EDITOR_CARD_RADIUS)).border_color(self.editor_part_border()),
+                // nightwire con las pestanas separadas el marco va por debajo de ellas
+                false => card.border_1().rounded(px(super::editor_view::EDITOR_CARD_RADIUS)).border_color(self.nightwire_card_border()),
             })
             .pl(px(left))
             .pr(px(right))
@@ -1111,7 +1112,8 @@ impl Workbench {
                 let preferences = preferences.map(|path| self.preferences_group_body(&path, window, cx));
                 let part = self.text_editor_part(secondary, preferences, window, cx);
                 self.unfocused_code_editors_placed();
-                part
+                // nightwire el marco se pinta encima del editor
+                part.children(self.nightwire_editor_frame())
             }
             // editorgroupview.css: the watermark box is 70px shorter than the group, below the toolbar, so it stays centered.
             None => {

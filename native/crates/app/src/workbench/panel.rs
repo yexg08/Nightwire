@@ -834,6 +834,8 @@ impl Workbench {
             .cursor_pointer()
             .text_color(foreground)
             .when(active, |tab| tab.child(self.connected_pane_tab_fill(first, false, part)))
+            // nightwire el nodo marca la vista activa
+            .when(active && self.nightwire_chrome(), |tab| tab.child(self.nightwire_panel_dot(TITLE_HEIGHT)))
             .when(!active, |tab| tab.hover(|tab| tab.text_color(self.foreground_or("modernTab.hoverForeground"))).child(self.inactive_pane_tab_hover(&hover_group, false)).group(hover_group.clone()))
             // connectedPaneTabs.css `.tab-divider`: 1x16px between two inactive tabs, transparent without `tab.divider`.
             .when_some(self.theme.tab_divider().filter(|_| divider), |tab, color| {

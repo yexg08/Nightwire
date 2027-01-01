@@ -1411,7 +1411,7 @@ impl Workbench {
             .text_size(px(self.scm_input_font_size()))
             .flex()
             .items_start()
-            .rounded(px(if in_panel { 4. } else { 2. }))
+            .rounded(self.nightwire_radius(if in_panel { 4. } else { 2. }))
             .bg(self.color("input.background"))
             .text_color(self.color("input.foreground"))
             .border_1()
@@ -1502,7 +1502,7 @@ impl Workbench {
             .items_center()
             .pl(px(scm_control_inset(level, tree_indent)))
             .pr(px(8.))
-            .child(div().flex_1().h(px(26.)).flex().rounded(px(2.)).bg(background).text_color(foreground).when(!enabled, |button| button.opacity(0.4)).child(main).children(dropdown))
+            .child(div().flex_1().h(px(26.)).flex().rounded(self.nightwire_radius(2.)).bg(background).text_color(foreground).when(!enabled, |button| button.opacity(0.4)).child(main).children(dropdown))
     }
 
     /// scmViewPane.ts `SCMActionButton.setButton`: `secondaryCommands` (`ICommandDto[][]`) as the dropdown's
