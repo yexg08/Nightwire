@@ -1,0 +1,160 @@
+name: Nightwire release
+
+# arma el instalador a partir de una compilacion ya hecha (sin recompilar) y si se pide la publica
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Ejecucion del flujo Nightwire a empaquetar (vacio = la ultima correcta)
+        type: string
+        default: ''
+      publish:
+        description: Publicar el release (las copias instaladas se actualizan solas)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: nightwire-release
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  installer:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - run: git config --global core.autocrlf false && git config --global core.eol lf && git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+      - name: download the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          id=$RUN_ID
+          if [[ -z $id ]]; then
+            id=$(gh run list --workflow nightwire.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          fi
+          [[ $id =~ ^[0-9]+$ ]] || { echo '::error::no hay una compilacion correcta'; exit 1; }
+          info=$(gh run view "$id" --json workflowName,headBranch,conclusion --jq '"\(.workflowName) \(.headBranch) \(.conclusion)"')
+          [[ $info == 'Nightwire main success' ]] || { echo "::error::la ejecucion $id no sirve ($info)"; exit 1; }
+          gh run download "$id" -n nightwire-win32-x64 -D inputs
+          mkdir -p native/target/Nightwire-win32-x64
+          7z x -y -bso0 -onative/target/Nightwire-win32-x64 inputs/Nightwire-*-win32-x64.zip
+      # el instalador solo necesita de VS Code sus textos
+      - name: installer texts
+        run: |
+          git clone --branch 1.151.0 --depth 1 --filter=blob:none --sparse https://github.com/microsoft/vscode upstream
+          git -C upstream sparse-checkout set build/win32/i18n
+      - name: inno setup
+        run: |
+          if ! command -v iscc > /dev/null; then
+            [[ -x "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" ]] || choco install innosetup -y --no-progress > /dev/null
+            echo 'C:\Program Files (x86)\Inno Setup 6' >> "$GITHUB_PATH"
+          fi
+      - name: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tags=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          TAGS=$tags bun port/tools/windows/nightwire-release.ts
+      # instala un numero menos apuntando a un feed local, deja que se actualice solo y comprueba que volvio con el nuevo
+      - name: update the installed app
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          $release = (Get-Content native/target/Nightwire-win32-x64/resources/app/product.json -Raw | ConvertFrom-Json).release
+          $env:OUT = "$env:RUNNER_TEMP\update-base"; $env:RELEASE = $release - 1; $env:UPDATE_URL = 'http://127.0.0.1:47321'
+          bun port/tools/windows/user-setup
+          if ($LASTEXITCODE) { throw 'the lower release setup failed' }
+          Remove-Item Env:OUT, Env:RELEASE, Env:UPDATE_URL
+          $feed = "$env:RUNNER_TEMP\update-feed"
+          New-Item -ItemType Directory -Force "$feed\latest\download" | Out-Null
+          Copy-Item (Get-Item native/target/NightwireUserSetup-x64-*.exe).FullName "$feed\setup.exe"
+          $entry = Get-Content native/target/win32-x64-user.json -Raw | ConvertFrom-Json
+          $entry.url = 'http://127.0.0.1:47321/setup.exe'
+          $entry | ConvertTo-Json | Set-Content "$feed\latest\download\win32-x64-user.json"
+          $server = Start-Process bun -ArgumentList 'port/tools/release/update-feed', $feed, '47321' -PassThru -NoNewWindow
+          $lower = Get-Item "$env:RUNNER_TEMP\update-base\NightwireUserSetup-x64-*.exe"
+          $setup = Start-Process $lower.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/MERGETASKS=!runcode' -PassThru
+          if (-not $setup.WaitForExit(300000)) { throw 'the lower release setup did not finish in 5 minutes' }
+          $app = "$env:LOCALAPPDATA\Programs\Nightwire"
+          $installed = { try { (Get-Content "$app\resources\app\product.json" -Raw | ConvertFrom-Json).release } catch { $null } }
+          if ((& $installed) -ne $release - 1) { throw "installed release $(& $installed), not $($release - 1)" }
+          Write-Host "installed release $(& $installed), starting the update"
+          $tests = "$PWD\port\fixtures\extensions\update-tests"
+          $log = "$env:RUNNER_TEMP\update.log"
+          $run = Start-Process "$app\nightwire.exe" -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" -ArgumentList `
+            '--user-data-dir', "$env:RUNNER_TEMP\update-data", '--skip-welcome', "--extensionDevelopmentPath=`"$tests`"", "--extensionTestsPath=`"$tests\tests`""
+          $exited = $run.WaitForExit(300000)
+          Get-Content $log, "$log.err" | Select-String '\[update\]|error' | Select-Object -Last 40
+          # el instalador vuelve a abrir la app cuando termina
+          $relaunched = $null
+          for ($i = 0; $exited -and $i -lt 300 -and -not $relaunched; $i++) {
+            Start-Sleep 1
+            $relaunched = Get-Process nightwire -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$app\*" }
+          }
+          Get-ChildItem $env:TEMP -Filter 'Setup Log*.txt' | Sort-Object LastWriteTime | Select-Object -Last 1 | Get-Content -Tail 15
+          Write-Host "relaunched: $($relaunched.Path), installed release $(& $installed)"
+          Get-Process | Where-Object { $_.Path -like "$app\*" } | Stop-Process -Force
+          Stop-Process $server
+          if (-not $exited) { throw 'the app did not restart to update in 5 minutes' }
+          if (-not $relaunched) { throw 'the setup did not start the new release in 5 minutes' }
+          if ((& $installed) -ne $release) { throw "the update left release $(& $installed), not $release" }
+          $uninstall = Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru
+          if (-not $uninstall.WaitForExit(300000)) { throw 'the uninstall did not finish in 5 minutes' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightwire-release
+          path: |
+            native/target/NightwireUserSetup-x64-*.exe
+            native/target/Nightwire-*-win32-x64.zip
+            native/target/win32-x64-user.json
+            native/target/win32-x64.json
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      # instalador con un numero menos para probar a mano la actualizacion desde GitHub (no va en el release)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightwire-setup-prueba
+          path: native/target/base/NightwireUserSetup-x64-*.exe
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: installer
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: nightwire-release
+          path: release
+      # primero como borrador para que latest/download nunca vea un release a medias
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd release
+          tag=$(jq -r '"v\(.productVersion).\(.release)"' win32-x64-user.json)
+          commit=$(jq -r .version win32-x64-user.json)
+          gh release create "$tag" --draft --target "$commit" --title "Nightwire ${tag#v}" --notes "Compilado del commit $commit" \
+            NightwireUserSetup-x64-*.exe Nightwire-*-win32-x64.zip win32-x64-user.json win32-x64.json
+          # GitHub puede negar la etiqueta sobre un commit con otros workflows (entonces va sobre main)
+          gh release edit "$tag" --draft=false --latest ||
+            { gh release edit "$tag" --target "$GITHUB_SHA" && gh release edit "$tag" --draft=false --latest; }

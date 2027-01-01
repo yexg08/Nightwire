@@ -9,6 +9,7 @@
 	"urlProtocol": "nightwire",
 	"downloadUrl": "https://github.com/yexg08/Nightwire/releases/latest",
 	"releaseNotesUrl": "https://github.com/yexg08/Nightwire/releases",
+	"updateUrl": "https://github.com/yexg08/Nightwire/releases",
 	"release": 6,
 	"extensionEnabledApiProposals": {
 		"mrleemurray.theme-2026": [

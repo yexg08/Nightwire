@@ -13,6 +13,7 @@ Three ways to lose work or leak it:
 ## The Nightwire layer
 
 - Never compile on the owner's machine (no cargo, not even `cargo check`). Only GitHub Actions: `.github/workflows/nightwire-check.yml` (`cargo check -p app` on Linux, minutes) and `.github/workflows/nightwire.yml` (Windows build and smoke, about two hours). Group changes per batch.
+- Releases: `.github/workflows/nightwire-release.yml` packages an existing build into the installer, tests the in-place update and, only with `publish`, creates the release (which creates its tag). Installed copies update from it, so never publish without the owner's OK.
 - The quick check compiles no `windows.rs`, no `macos.rs` and no `#[cfg(test)]` code. Change only text there unless the full build runs.
 - The interface lives in `native/crates/app/src/workbench/nightwire_*.rs`, `extensions/rscode-theme`, `design/` and the generated `native/crates/app/src/nightwire_icons.rs`. Mark each hook into an inherited file with a `// nightwire` comment. The design reference is `design/maqueta.html`.
 - The look differs from VS Code on purpose. High contrast and compact density keep the original shapes.

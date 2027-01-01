@@ -18,7 +18,9 @@ El alto contraste y la densidad compacta conservan las formas originales.
 
 ## Descargar
 
-Por ahora la aplicación sale de GitHub Actions: abre la última ejecución del flujo **Nightwire** y descarga el artefacto `nightwire-win32-x64`. Es un ZIP que se descomprime y se abre con `nightwire.exe`. El artefacto caduca a los 7 días. El instalador y las actualizaciones automáticas aún no existen.
+Descarga `NightwireUserSetup-x64-<versión>.exe` de [Releases](https://github.com/yexg08/Nightwire/releases/latest) y ejecútalo. Instala solo para tu usuario, sin permisos de administrador. El instalador no está firmado, así que Windows SmartScreen avisa la primera vez (**Más información** y **Ejecutar de todas formas**).
+
+La copia instalada busca versiones nuevas al abrir y cada hora, las descarga sola y se actualiza con **Restart to Update**. El ZIP que acompaña cada release no se actualiza solo.
 
 ## Compilar
 
@@ -27,7 +29,11 @@ Todo se compila en GitHub Actions.
 ```sh
 gh workflow run nightwire-check.yml --ref main   # revisión rápida en Linux
 gh workflow run nightwire.yml --ref main         # aplicación de Windows, unas 2 horas
+gh workflow run nightwire-release.yml --ref main # instalador de la última compilación, sin publicar
+gh workflow run nightwire-release.yml --ref main -f publish=true   # y además publica el release
 ```
+
+El flujo de release no recompila: toma el ZIP de la última compilación correcta, le pone el número de versión siguiente, arma el instalador, comprueba que una copia instalada se actualice y solo entonces publica.
 
 Los temas se generan con `python design/temas.py` y los iconos con `python design/iconos.py <ruta a node_modules/heroicons>`. La maqueta de la interfaz está en [design/maqueta.html](design/maqueta.html).
 

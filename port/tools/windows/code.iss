@@ -1,15 +1,15 @@
-; RSCode's user and system installers, from upstream build/win32/code.iss.
+; Nightwire's user and system installers, from upstream build/win32/code.iss by way of RSCode.
 ; Built by port/tools/windows/user-setup for one packaged architecture.
 #if InstallTarget == "system"
   #define SetupName "SystemSetup"
   #define PathFlags "; Flags: preservestringtype"
-  #define AppId Arch == "arm64" ? "{{96309A7C-9550-4B14-A754-BD1BA9B82DC8}" : "{{CD9DBE94-3332-47DC-BB79-B1254C595EE0}"
+  #define AppId Arch == "arm64" ? "{{DCC65AF0-A79A-4274-B094-05ED154E9848}" : "{{916E5BA1-5281-40D2-85FA-0DB15926FA01}"
   #define EnvKey "System\CurrentControlSet\Control\Session Manager\Environment"
   #define OwnershipKey "Software\" + NameShort + "\SystemSetup"
 #else
   #define SetupName "UserSetup"
   #define PathFlags ""
-  #define AppId Arch == "arm64" ? "{{F8F0DCDE-7FF8-4EA7-ACCD-EC89BD74389B}" : "{{E0BD6F48-F8CA-41CD-B30A-442D302CE819}"
+  #define AppId Arch == "arm64" ? "{{164CE933-6929-467D-AC5B-6748DA66F115}" : "{{F0538205-5299-47C8-9FDA-D521FA8DC61E}"
   #define EnvKey "Environment"
 #endif
 #define RegValueName NameShort
@@ -19,9 +19,9 @@ AppId={#AppId}
 AppName={#NameLong}
 AppVerName={#NameLong} {#Version}
 AppPublisher={#NameLong}
-AppPublisherURL=https://github.com/rokartur/rscode
-AppSupportURL=https://github.com/rokartur/rscode/issues
-AppUpdatesURL=https://github.com/rokartur/rscode/releases
+AppPublisherURL=https://github.com/yexg08/Nightwire
+AppSupportURL=https://github.com/yexg08/Nightwire/issues
+AppUpdatesURL=https://github.com/yexg08/Nightwire/releases
 DefaultGroupName={#NameLong}
 AllowNoIcons=yes
 OutputDir={#OutputDir}
@@ -49,9 +49,11 @@ CloseApplications=force
 DefaultDirName={autopf}\{#NameLong}
 PrivilegesRequired={#InstallTarget == "system" ? "admin" : "lowest"}
 LicenseFile={#RepoDir}\LICENSE.txt
+ShowLanguageDialog=auto
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl,{#Upstream}\build\win32\i18n\messages.en.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl,{#Upstream}\build\win32\i18n\messages.es.isl"
 
 #if InstallTarget == "user"
 [UninstallDelete]
@@ -118,7 +120,7 @@ begin
   if FileSize(Manifest, Size) and (Size <= 65536) then
     if LoadStringFromFile(Manifest, Product) and
       (Pos(#10#9 + '"target": "{#InstallTarget}"', Product) > 0) then exit;
-  Result := 'Choose a separate folder. This folder already contains a different or unrecognized RSCode installation.';
+  Result := 'Choose a separate folder. This folder already contains a different or unrecognized Nightwire installation.';
 end;
 
 #if InstallTarget == "system"

@@ -11,7 +11,8 @@ if (target !== 'system' && target !== 'user') throw new Error('Expected user or 
 const arch = process.env.SIGNING_ARCH ?? (process.arch === 'arm64' ? 'arm64' : 'x64');
 if (arch !== 'x64' && arch !== 'arm64') throw new Error('Expected x64 or arm64');
 const targetDir = process.env.CARGO_TARGET_DIR ?? join(process.cwd(), 'native/target');
-const source = join(targetDir, `RSCode-win32-${arch}`);
+const overlay = JSON.parse(readFileSync(join(process.cwd(), 'port/product.json'), 'utf8')) as { nameShort: string };
+const source = join(targetDir, `${overlay.nameShort}-win32-${arch}`);
 const out = process.env.OUT ?? targetDir;
 const productPath = join(source, 'resources/app/product.json');
 const product = JSON.parse(readFileSync(productPath, 'utf8'));
@@ -25,7 +26,7 @@ if (process.env.UPDATE_URL) {
 
 const version = displayVersion(product);
 const rawVersion = `${product.version.split('-')[0]}.${product.release}`;
-const temp = mkdtempSync(join(tmpdir(), 'rscode-setup-'));
+const temp = mkdtempSync(join(tmpdir(), 'nightwire-setup-'));
 try {
 	const manifest = join(temp, 'product.json');
 	writeFileSync(manifest, JSON.stringify(product, null, '\t'));
