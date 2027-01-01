@@ -2719,15 +2719,20 @@ impl Workbench {
         self.styled_icon(name, box_size, icon_size, |icon| icon.text_color(color).with_transformation(gpui::Transformation::rotate(gpui::percentage(turns))))
     }
 
+    // nightwire heroicons primero y si no hay uno el codicon de siempre
+    fn codicon_svg(&self, codicon: &str) -> gpui::Svg {
+        match crate::nightwire_icons::svg(codicon) {
+            Some(data) => svg().data(data),
+            None => svg().external_path(crate::codicons::svg_path(&self.app_root, crate::symbol_icons::svg_name(codicon)).to_string_lossy().into_owned()),
+        }
+    }
+
     /// An icon whose SVG `style` colors.
     fn styled_icon(&self, name: &str, box_size: f32, icon_size: f32, style: impl FnOnce(gpui::Svg) -> gpui::Svg) -> Div {
         let ids = self.tree_views.extension_icons.resolve_ids(name);
         let icon = match self.icon_glyph(&ids, icon_size) {
             Some(glyph) => svg().data(&glyph),
-            None => {
-                let codicon = ids.last().expect("icon_ids starts with the id");
-                svg().external_path(crate::codicons::svg_path(&self.app_root, crate::symbol_icons::svg_name(codicon)).to_string_lossy().into_owned())
-            }
+            None => self.codicon_svg(ids.last().expect("icon_ids starts with the id")),
         };
         div()
             .debug_selector(|| format!("codicon-{}", ids[0]))

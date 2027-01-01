@@ -18,6 +18,7 @@ mod brackets;
 mod bulk_edit_preview;
 mod clipboard;
 mod codicons;
+mod nightwire_icons;
 // wu's gpui_platform `current_headless_renderer` is Metal only, None elsewhere.
 #[cfg(all(test, target_os = "macos"))]
 mod corner_lab;

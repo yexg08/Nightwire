@@ -136,10 +136,7 @@ impl Workbench {
         let ids = self.tree_views.extension_icons.resolve_ids(name);
         let icon = match self.icon_glyph(&ids, icon_size) {
             Some(glyph) => svg().data(&glyph),
-            None => {
-                let codicon = ids.last().expect("icon_ids starts with the id");
-                svg().external_path(crate::codicons::svg_path(&self.app_root, crate::symbol_icons::svg_name(codicon)).to_string_lossy().into_owned())
-            }
+            None => self.codicon_svg(ids.last().expect("icon_ids starts with the id")),
         };
         let icon = style(icon.size(px(icon_size))).with_animation(animation_id, Animation::new(Duration::from_millis(1500)).repeat(), |icon, delta| {
             icon.with_transformation(Transformation::rotate(percentage((delta * 30.).floor() / 30.)))
