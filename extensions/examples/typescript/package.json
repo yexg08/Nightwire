@@ -24,6 +24,6 @@
   "scripts": {
     "build": "bun build extension.ts --target=node --format=cjs --external=vscode --outfile=extension.js"
   },
-  "displayName": "RSCode TypeScript Example",
+  "displayName": "Nightwire TypeScript Example",
   "description": "Run a command written in TypeScript that returns 42."
 }

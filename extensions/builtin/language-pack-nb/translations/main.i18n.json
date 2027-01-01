@@ -1,18 +1,18 @@
 {
 	"": [
-		"Norwegian Bokmål translations of the UI strings RSCode shows, keyed as VS Code 1.150.0's localize calls.",
+		"Norwegian Bokmål translations of the UI strings Nightwire shows, keyed as VS Code 1.150.0's localize calls.",
 		"Do not edit a key: it is upstream's module and message key."
 	],
 	"version": "1.0.0",
 	"contents": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: utvidelsesbutikkene, som søkes i samlet og spørres om en utvidelse i denne rekkefølgen. En installert utvidelse oppdateres bare fra butikken den kom fra. Produktets butikker er oppført som standard: en oppføring med `id` til en av dem endrer bare feltene den angir, og `\"enabled\": false` slår den av. Alle andre oppføringer legger til en butikk og trenger `type` og `url`. Bruk **Flytt opp** og **Flytt ned** i **Utvidelser: Administrer butikker...** for å angi prioritet. Den første aktiverte butikken som har den forespurte utvidelsen, brukes. Produktets butikker som mangler i denne listen, kommer først.",
-			"window.appIcon": "RSCode: utseendet til Dock-ikonet. Det følger systemets lyse eller mørke utseende; Finder og Launchpad beholder standardikonet.",
+			"extensions.stores": "Nightwire: utvidelsesbutikkene, som søkes i samlet og spørres om en utvidelse i denne rekkefølgen. En installert utvidelse oppdateres bare fra butikken den kom fra. Produktets butikker er oppført som standard: en oppføring med `id` til en av dem endrer bare feltene den angir, og `\"enabled\": false` slår den av. Alle andre oppføringer legger til en butikk og trenger `type` og `url`. Bruk **Flytt opp** og **Flytt ned** i **Utvidelser: Administrer butikker...** for å angi prioritet. Den første aktiverte butikken som har den forespurte utvidelsen, brukes. Produktets butikker som mangler i denne listen, kommer først.",
+			"window.appIcon": "Nightwire: utseendet til Dock-ikonet. Det følger systemets lyse eller mørke utseende; Finder og Launchpad beholder standardikonet.",
 			"window.appIcon.bars": "Tre skrå gradientstriper, rykket inn som kodelinjer, på svart bakgrunn.",
 			"window.appIcon.barsCream": "De tre stripene på kremfarget bakgrunn, svart i mørk modus.",
-			"window.appIcon.default": "RSCode-ikonet: en skrå blokkmarkør med to øyne på oransje bakgrunn.",
-			"window.glass.blur": "RSCode: KWins **uskarphetsstyrke** (Systeminnstillinger → Skrivebordseffekter → Uskarphet, `1` til `15`) mens et glasstema er aktivt. Lavere verdi gir mindre uskarphet; `0` lar skrivebordets innstilling være i fred. Skrivebordets egen verdi kommer tilbake når overstyringen er slutt. Bare KDE Plasma.",
-			"window.glass.opacity": "RSCode: prosentandelen av et glasstemas egen gjennomsiktighet som vinduet beholder. `100` beholder temaets farger; en lavere verdi slipper gjennom mer av skrivebordet bak uskarpheten. Påvirker bare et tema med gjennomskinnelig `modernUI.shellBackground`."
+			"window.appIcon.default": "Nightwire-ikonet: en skrå blokkmarkør med to øyne på oransje bakgrunn.",
+			"window.glass.blur": "Nightwire: KWins **uskarphetsstyrke** (Systeminnstillinger → Skrivebordseffekter → Uskarphet, `1` til `15`) mens et glasstema er aktivt. Lavere verdi gir mindre uskarphet; `0` lar skrivebordets innstilling være i fred. Skrivebordets egen verdi kommer tilbake når overstyringen er slutt. Bare KDE Plasma.",
+			"window.glass.opacity": "Nightwire: prosentandelen av et glasstemas egen gjennomsiktighet som vinduet beholder. `100` beholder temaets farger; en lavere verdi slipper gjennom mer av skrivebordet bak uskarpheten. Påvirker bare et tema med gjennomskinnelig `modernUI.shellBackground`."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Veksle blokkommentar rundt linjer"
@@ -79,11 +79,11 @@
 			"manyUpdates": "{0} utvidelser har tilgjengelige oppdateringer.",
 			"noStoreForInstall": "Utvidelsen «{0}» kan ikke installeres fordi ingen utvidelsesbutikk er aktivert. Aktiver en i Utvidelser: Administrer butikker...",
 			"noStores": "Ingen butikker er aktivert.",
-			"notAvailable": "Ikke tilgjengelig i RSCode: {0}",
+			"notAvailable": "Ikke tilgjengelig i Nightwire: {0}",
 			"oneUpdate": "1 utvidelse har en tilgjengelig oppdatering.",
 			"profileNotInstalled": "Utvidelser i profilen som ikke ble installert:\n{0}",
 			"publisherOnRegistry": "{0} på {1}",
-			"recommends": "RSCode anbefaler utvidelsen «{0}» fra «{1}».",
+			"recommends": "Nightwire anbefaler utvidelsen «{0}» fra «{1}».",
 			"registryChanged": "Registeret ble endret under installasjonen. Velg utvidelsen på nytt.",
 			"signaturesOff": "Butikken «{0}» kontrollerer ikke lenger signaturer: utvidelsene installeres uten signaturkontroll.",
 			"signedCatalog": "Registeret «{0}» signerte katalogen. Vurder utgiverne separat.",

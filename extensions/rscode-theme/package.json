@@ -5,8 +5,8 @@
     "name": "rokartur",
     "url": "https://github.com/rokartur"
   },
-  "displayName": "RSCode Themes",
-  "description": "Six dark themes from Better V Theme: Cursor Dark, Graphite, Glacier, Ember, Dusk and Neon Night.",
+  "displayName": "Nightwire Themes",
+  "description": "The three Nightwire Traza themes and six dark themes from Better V Theme.",
   "version": "1.0.0",
   "license": "MIT",
   "icon": "icon.png",
@@ -60,38 +60,38 @@
         "path": "./themes/nightwire-clara-theme.json"
       },
       {
-        "label": "RSCode Cursor Dark",
-        "id": "RSCode Cursor Dark",
+        "label": "Cursor Dark",
+        "id": "Cursor Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/better-v-cursor-dark-theme.json"
       },
       {
-        "label": "RSCode Graphite",
-        "id": "RSCode Graphite",
+        "label": "Graphite",
+        "id": "Graphite",
         "uiTheme": "vs-dark",
         "path": "./themes/better-v-graphite-theme.json"
       },
       {
-        "label": "RSCode Glacier",
-        "id": "RSCode Glacier",
+        "label": "Glacier",
+        "id": "Glacier",
         "uiTheme": "vs-dark",
         "path": "./themes/better-v-glacier-theme.json"
       },
       {
-        "label": "RSCode Ember",
-        "id": "RSCode Ember",
+        "label": "Ember",
+        "id": "Ember",
         "uiTheme": "vs-dark",
         "path": "./themes/better-v-ember-theme.json"
       },
       {
-        "label": "RSCode Dusk",
-        "id": "RSCode Dusk",
+        "label": "Dusk",
+        "id": "Dusk",
         "uiTheme": "vs-dark",
         "path": "./themes/better-v-dusk-theme.json"
       },
       {
-        "label": "RSCode Neon Night",
-        "id": "RSCode Neon Night",
+        "label": "Neon Night",
+        "id": "Neon Night",
         "uiTheme": "vs-dark",
         "path": "./themes/better-v-neon-night-theme.json"
       }

@@ -1499,7 +1499,7 @@ fn prepare_user_data(override_dir: Option<&str>) -> anyhow::Result<PathBuf> {
     Ok(dir)
 }
 
-/// The data folder of VSRustium, the port's name before RSCode, becomes RSCode's on its first start.
+/// The data folder of VSRustium, the port's name before RSCode, becomes Nightwire's on its first start.
 fn move_legacy_user_data(legacy: &Path, dir: &Path) -> anyhow::Result<()> {
     if dir.exists() || !legacy.is_dir() {
         return Ok(());

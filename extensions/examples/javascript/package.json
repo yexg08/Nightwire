@@ -21,6 +21,6 @@
     ]
   },
   "main": "./extension.js",
-  "displayName": "RSCode JavaScript Example",
+  "displayName": "Nightwire JavaScript Example",
   "description": "Run a command written in JavaScript that returns 42."
 }

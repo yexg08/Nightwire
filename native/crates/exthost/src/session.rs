@@ -885,7 +885,7 @@ impl Session {
 }
 
 /// product.json `urlProtocol`.
-pub const URL_PROTOCOL: &str = "rscode";
+pub const URL_PROTOCOL: &str = "nightwire";
 
 /// urlService.ts `NativeURLService.create`: the uri with the product's scheme.
 pub fn app_uri(uri: &Value) -> Value {

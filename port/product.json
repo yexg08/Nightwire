@@ -6,7 +6,7 @@
 	"darwinBundleIdentifier": "com.rokartur.rscode",
 	"linuxDesktopName": "com.rokartur.rscode",
 	"linuxIconName": "rscode",
-	"urlProtocol": "rscode",
+	"urlProtocol": "nightwire",
 	"downloadUrl": "https://github.com/yexg08/Nightwire/releases/latest",
 	"releaseNotesUrl": "https://github.com/yexg08/Nightwire/releases",
 	"release": 6,

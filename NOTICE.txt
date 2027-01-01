@@ -1,3 +1,8 @@
+Nightwire
+Copyright (c) 2026 - present yexg08
+
+Nightwire is a fork of RSCode (github.com/rokartur/rscode) with its own interface.
+
 RSCode
 Copyright (c) 2026 - present Artur Rok
 

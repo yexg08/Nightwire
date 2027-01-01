@@ -27,6 +27,6 @@
       "commands"
     ]
   },
-  "displayName": "RSCode Rust Example",
+  "displayName": "Nightwire Rust Example",
   "description": "Run a command written in Rust that returns 42."
 }

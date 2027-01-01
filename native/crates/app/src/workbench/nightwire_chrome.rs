@@ -59,7 +59,7 @@ impl Workbench {
     }
 
     /// punto verde y texto cuando no hay ningun problema
-    pub(super) fn nightwire_calm_problems(&self) -> impl gpui::IntoElement {
+    pub(super) fn nightwire_calm_problems(&self) -> Div {
         div()
             .flex()
             .items_center()

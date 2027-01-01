@@ -1,13 +1,13 @@
 {
 	"cs": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: obchody s rozšířeními, které se prohledávají společně a na rozšíření se jich ptá v tomto pořadí. Nainstalované rozšíření se aktualizuje jen z obchodu, ze kterého pochází. Obchody produktu jsou v seznamu ve výchozím nastavení: položka s `id` některého z nich změní jen pole, která uvádí, a `\"enabled\": false` ho vypne. Jakákoli jiná položka přidá obchod a potřebuje `type` a `url`. Prioritu nastavíte pomocí příkazů **Přesunout nahoru** a **Přesunout dolů** v nabídce **Rozšíření: Spravovat obchody...**. Použije se první povolený obchod, který má požadované rozšíření. Obchody produktu vynechané z tohoto seznamu jsou na začátku.",
-			"window.appIcon": "RSCode: vzhled ikony v Docku. Řídí se světlým nebo tmavým vzhledem systému; Finder a Launchpad si ponechávají výchozí ikonu.",
+			"extensions.stores": "Nightwire: obchody s rozšířeními, které se prohledávají společně a na rozšíření se jich ptá v tomto pořadí. Nainstalované rozšíření se aktualizuje jen z obchodu, ze kterého pochází. Obchody produktu jsou v seznamu ve výchozím nastavení: položka s `id` některého z nich změní jen pole, která uvádí, a `\"enabled\": false` ho vypne. Jakákoli jiná položka přidá obchod a potřebuje `type` a `url`. Prioritu nastavíte pomocí příkazů **Přesunout nahoru** a **Přesunout dolů** v nabídce **Rozšíření: Spravovat obchody...**. Použije se první povolený obchod, který má požadované rozšíření. Obchody produktu vynechané z tohoto seznamu jsou na začátku.",
+			"window.appIcon": "Nightwire: vzhled ikony v Docku. Řídí se světlým nebo tmavým vzhledem systému; Finder a Launchpad si ponechávají výchozí ikonu.",
 			"window.appIcon.bars": "Tři šikmé pruhy s přechodem, odsazené jako řádky kódu, na černém pozadí.",
 			"window.appIcon.barsCream": "Tři pruhy na krémovém pozadí, v tmavém režimu na černém.",
-			"window.appIcon.default": "Ikona RSCode: šikmý blokový kurzor se dvěma očima na oranžovém pozadí.",
-			"window.glass.blur": "RSCode: **síla rozostření** správce oken KWin (Nastavení systému → Efekty plochy → Rozostření, `1` až `15`), když je aktivní skleněný motiv. Nižší hodnota znamená menší rozostření; `0` nechá nastavení plochy beze změny. Po ukončení přepsání se vrátí vlastní hodnota plochy. Jen KDE Plasma.",
-			"window.glass.opacity": "RSCode: procento vlastní průhlednosti skleněného motivu, které si okno ponechá. Hodnota `100` zachová barvy motivu; nižší hodnota propustí za rozostřením více plochy. Týká se jen motivu s průsvitným `modernUI.shellBackground`."
+			"window.appIcon.default": "Ikona Nightwire: šikmý blokový kurzor se dvěma očima na oranžovém pozadí.",
+			"window.glass.blur": "Nightwire: **síla rozostření** správce oken KWin (Nastavení systému → Efekty plochy → Rozostření, `1` až `15`), když je aktivní skleněný motiv. Nižší hodnota znamená menší rozostření; `0` nechá nastavení plochy beze změny. Po ukončení přepsání se vrátí vlastní hodnota plochy. Jen KDE Plasma.",
+			"window.glass.opacity": "Nightwire: procento vlastní průhlednosti skleněného motivu, které si okno ponechá. Hodnota `100` zachová barvy motivu; nižší hodnota propustí za rozostřením více plochy. Týká se jen motivu s průsvitným `modernUI.shellBackground`."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Přepnout komentář k bloku kolem řádků"
@@ -74,11 +74,11 @@
 			"manyUpdates": "Počet rozšíření s dostupnými aktualizacemi: {0}.",
 			"noStoreForInstall": "Rozšíření {0} nejde nainstalovat, protože není povolený žádný obchod s rozšířeními. Povolte ho v nabídce Rozšíření: Spravovat obchody...",
 			"noStores": "Nejsou povolené žádné obchody.",
-			"notAvailable": "Není k dispozici v RSCode: {0}",
+			"notAvailable": "Není k dispozici v Nightwire: {0}",
 			"oneUpdate": "1 rozšíření má dostupnou aktualizaci.",
 			"profileNotInstalled": "Rozšíření profilu, která se nenainstalovala:\n{0}",
 			"publisherOnRegistry": "{0} v {1}",
-			"recommends": "RSCode doporučuje rozšíření {0} od vydavatele {1}.",
+			"recommends": "Nightwire doporučuje rozšíření {0} od vydavatele {1}.",
 			"registryChanged": "Registr se během instalace změnil. Vyberte rozšíření znovu.",
 			"signaturesOff": "Obchod {0} už nekontroluje podpisy: jeho rozšíření se instalují bez kontroly podpisu.",
 			"signedCatalog": "Registr {0} podepsal katalog. Vydavatele zkontrolujte samostatně.",
@@ -313,13 +313,13 @@
 	},
 	"de": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: Die Erweiterungsstores, die gemeinsam durchsucht und in dieser Reihenfolge nach einer Erweiterung gefragt werden. Eine installierte Erweiterung wird nur aus dem Store aktualisiert, aus dem sie stammt. Die Stores des Produkts sind standardmäßig aufgeführt: Ein Eintrag mit der `id` eines dieser Stores ändert nur die angegebenen Felder, und `\"enabled\": false` schaltet ihn aus. Jeder andere Eintrag fügt einen Store hinzu und benötigt `type` und `url`. Verwenden Sie **Nach oben** und **Nach unten** in **Erweiterungen: Stores verwalten...**, um die Priorität festzulegen. Der erste aktivierte Store mit der angeforderten Erweiterung gewinnt. Stores des Produkts, die in dieser Liste fehlen, kommen zuerst.",
-			"window.appIcon": "RSCode: Das Aussehen des Symbols im Dock. Es folgt der hellen oder dunklen Darstellung des Systems; Finder und Launchpad behalten das Standardsymbol.",
+			"extensions.stores": "Nightwire: Die Erweiterungsstores, die gemeinsam durchsucht und in dieser Reihenfolge nach einer Erweiterung gefragt werden. Eine installierte Erweiterung wird nur aus dem Store aktualisiert, aus dem sie stammt. Die Stores des Produkts sind standardmäßig aufgeführt: Ein Eintrag mit der `id` eines dieser Stores ändert nur die angegebenen Felder, und `\"enabled\": false` schaltet ihn aus. Jeder andere Eintrag fügt einen Store hinzu und benötigt `type` und `url`. Verwenden Sie **Nach oben** und **Nach unten** in **Erweiterungen: Stores verwalten...**, um die Priorität festzulegen. Der erste aktivierte Store mit der angeforderten Erweiterung gewinnt. Stores des Produkts, die in dieser Liste fehlen, kommen zuerst.",
+			"window.appIcon": "Nightwire: Das Aussehen des Symbols im Dock. Es folgt der hellen oder dunklen Darstellung des Systems; Finder und Launchpad behalten das Standardsymbol.",
 			"window.appIcon.bars": "Drei schräge Balken mit Farbverlauf, eingerückt wie Codezeilen, auf schwarzem Hintergrund.",
 			"window.appIcon.barsCream": "Die drei Balken auf cremefarbenem Hintergrund, im dunklen Modus schwarz.",
-			"window.appIcon.default": "Das RSCode-Symbol: ein schräger Blockcursor mit zwei Augen auf orangefarbenem Hintergrund.",
-			"window.glass.blur": "RSCode: Die **Stärke der Unschärfe** von KWin (Systemeinstellungen → Arbeitsflächen-Effekte → Verwischen, `1` bis `15`), während ein Glasdesign aktiv ist. Ein niedrigerer Wert bedeutet weniger Unschärfe; `0` lässt die Einstellung des Desktops unverändert. Der eigene Wert des Desktops wird wiederhergestellt, wenn die Überschreibung endet. Nur KDE Plasma.",
-			"window.glass.opacity": "RSCode: Der Prozentsatz der eigenen Transparenz eines Glasdesigns, den das Fenster beibehält. `100` behält die Farben des Designs bei; ein niedrigerer Wert lässt mehr vom Desktop hinter der Unschärfe durchscheinen. Betrifft nur ein Design mit durchscheinendem `modernUI.shellBackground`."
+			"window.appIcon.default": "Das Nightwire-Symbol: ein schräger Blockcursor mit zwei Augen auf orangefarbenem Hintergrund.",
+			"window.glass.blur": "Nightwire: Die **Stärke der Unschärfe** von KWin (Systemeinstellungen → Arbeitsflächen-Effekte → Verwischen, `1` bis `15`), während ein Glasdesign aktiv ist. Ein niedrigerer Wert bedeutet weniger Unschärfe; `0` lässt die Einstellung des Desktops unverändert. Der eigene Wert des Desktops wird wiederhergestellt, wenn die Überschreibung endet. Nur KDE Plasma.",
+			"window.glass.opacity": "Nightwire: Der Prozentsatz der eigenen Transparenz eines Glasdesigns, den das Fenster beibehält. `100` behält die Farben des Designs bei; ein niedrigerer Wert lässt mehr vom Desktop hinter der Unschärfe durchscheinen. Betrifft nur ein Design mit durchscheinendem `modernUI.shellBackground`."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Blockkommentar um Zeilen umschalten"
@@ -386,11 +386,11 @@
 			"manyUpdates": "Für {0} Erweiterungen sind Updates verfügbar.",
 			"noStoreForInstall": "Die Erweiterung „{0}“ kann nicht installiert werden, weil kein Erweiterungsstore aktiviert ist. Aktivieren Sie einen unter „Erweiterungen: Stores verwalten...“",
 			"noStores": "Es sind keine Stores aktiviert.",
-			"notAvailable": "In RSCode nicht verfügbar: {0}",
+			"notAvailable": "In Nightwire nicht verfügbar: {0}",
 			"oneUpdate": "Für 1 Erweiterung ist ein Update verfügbar.",
 			"profileNotInstalled": "Erweiterungen des Profils, die nicht installiert wurden:\n{0}",
 			"publisherOnRegistry": "{0} auf {1}",
-			"recommends": "RSCode empfiehlt die Erweiterung „{0}“ von „{1}“.",
+			"recommends": "Nightwire empfiehlt die Erweiterung „{0}“ von „{1}“.",
 			"registryChanged": "Die Registrierung hat sich während der Installation geändert. Wählen Sie die Erweiterung noch mal aus.",
 			"signaturesOff": "Der Store „{0}“ prüft keine Signaturen mehr: Seine Erweiterungen werden ohne Signaturprüfung installiert.",
 			"signedCatalog": "Die Registrierung „{0}“ hat den Katalog signiert. Überprüfen Sie die Herausgeber separat.",
@@ -625,13 +625,13 @@
 	},
 	"es": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: las tiendas de extensiones, en las que se busca a la vez y a las que se pide una extensión en este orden. Una extensión instalada solo se actualiza desde la tienda de la que procede. Las tiendas del producto aparecen de forma predeterminada: una entrada con el `id` de una de ellas cambia solo los campos que indica, y `\"enabled\": false` la desactiva. Cualquier otra entrada agrega una tienda y necesita `type` y `url`. Use **Subir** y **Bajar** en **Extensiones: Administrar tiendas...** para establecer la prioridad. Gana la primera tienda habilitada que tenga la extensión solicitada. Las tiendas del producto que se omiten en esta lista van primero.",
-			"window.appIcon": "RSCode: el aspecto del icono del Dock. Sigue la apariencia clara u oscura del sistema; Finder y Launchpad conservan el icono predeterminado.",
+			"extensions.stores": "Nightwire: las tiendas de extensiones, en las que se busca a la vez y a las que se pide una extensión en este orden. Una extensión instalada solo se actualiza desde la tienda de la que procede. Las tiendas del producto aparecen de forma predeterminada: una entrada con el `id` de una de ellas cambia solo los campos que indica, y `\"enabled\": false` la desactiva. Cualquier otra entrada agrega una tienda y necesita `type` y `url`. Use **Subir** y **Bajar** en **Extensiones: Administrar tiendas...** para establecer la prioridad. Gana la primera tienda habilitada que tenga la extensión solicitada. Las tiendas del producto que se omiten en esta lista van primero.",
+			"window.appIcon": "Nightwire: el aspecto del icono del Dock. Sigue la apariencia clara u oscura del sistema; Finder y Launchpad conservan el icono predeterminado.",
 			"window.appIcon.bars": "Tres barras inclinadas con degradado, con sangría como líneas de código, sobre un fondo negro.",
 			"window.appIcon.barsCream": "Las tres barras sobre un fondo crema, negro en el modo oscuro.",
-			"window.appIcon.default": "El icono de RSCode: un cursor de bloque inclinado con dos ojos sobre un fondo naranja.",
-			"window.glass.blur": "RSCode: la **intensidad del desenfoque** de KWin (Preferencias del sistema → Efectos del escritorio → Desenfoque, de `1` a `15`) mientras hay un tema de cristal activo. Un valor más bajo desenfoca menos; `0` no cambia la configuración del escritorio. El valor propio del escritorio vuelve cuando termina la invalidación. Solo en KDE Plasma.",
-			"window.glass.opacity": "RSCode: el porcentaje de la transparencia propia de un tema de cristal que conserva la ventana. `100` conserva los colores del tema; un valor más bajo deja ver más el escritorio detrás del desenfoque. Solo afecta a un tema con un `modernUI.shellBackground` translúcido."
+			"window.appIcon.default": "El icono de Nightwire: un cursor de bloque inclinado con dos ojos sobre un fondo naranja.",
+			"window.glass.blur": "Nightwire: la **intensidad del desenfoque** de KWin (Preferencias del sistema → Efectos del escritorio → Desenfoque, de `1` a `15`) mientras hay un tema de cristal activo. Un valor más bajo desenfoca menos; `0` no cambia la configuración del escritorio. El valor propio del escritorio vuelve cuando termina la invalidación. Solo en KDE Plasma.",
+			"window.glass.opacity": "Nightwire: el porcentaje de la transparencia propia de un tema de cristal que conserva la ventana. `100` conserva los colores del tema; un valor más bajo deja ver más el escritorio detrás del desenfoque. Solo afecta a un tema con un `modernUI.shellBackground` translúcido."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Alternar comentario de bloque alrededor de las líneas"
@@ -698,11 +698,11 @@
 			"manyUpdates": "{0} extensiones tienen actualizaciones disponibles.",
 			"noStoreForInstall": "No se puede instalar la extensión \"{0}\" porque no hay ninguna tienda de extensiones habilitada. Habilite una en Extensiones: Administrar tiendas...",
 			"noStores": "No hay ninguna tienda habilitada.",
-			"notAvailable": "No disponible en RSCode: {0}",
+			"notAvailable": "No disponible en Nightwire: {0}",
 			"oneUpdate": "1 extensión tiene una actualización disponible.",
 			"profileNotInstalled": "Extensiones del perfil que no se instalaron:\n{0}",
 			"publisherOnRegistry": "{0} en {1}",
-			"recommends": "RSCode recomienda la extensión \"{0}\" de \"{1}\".",
+			"recommends": "Nightwire recomienda la extensión \"{0}\" de \"{1}\".",
 			"registryChanged": "El registro cambió durante la instalación. Seleccione de nuevo la extensión.",
 			"signaturesOff": "La tienda \"{0}\" ya no comprueba las firmas: sus extensiones se instalan sin comprobar la firma.",
 			"signedCatalog": "El registro \"{0}\" firmó el catálogo. Revise los editores por separado.",
@@ -937,13 +937,13 @@
 	},
 	"fr": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode : les magasins d’extensions, recherchés ensemble et interrogés pour une extension dans cet ordre. Une extension installée n’est mise à jour que depuis le magasin d’où elle provient. Les magasins du produit sont listés par défaut : une entrée avec l’`id` de l’un d’eux ne change que les champs qu’elle nomme, et `\"enabled\": false` le désactive. Toute autre entrée ajoute un magasin et nécessite un `type` et une `url`. Utilisez **Monter** et **Descendre** dans **Extensions: Gérer les magasins...** pour définir la priorité. Le premier magasin activé qui contient l’extension demandée l’emporte. Les magasins du produit absents de cette liste viennent en premier.",
-			"window.appIcon": "RSCode : l’aspect de l’icône du Dock. Elle suit l’apparence claire ou sombre du système ; le Finder et le Launchpad gardent l’icône par défaut.",
+			"extensions.stores": "Nightwire : les magasins d’extensions, recherchés ensemble et interrogés pour une extension dans cet ordre. Une extension installée n’est mise à jour que depuis le magasin d’où elle provient. Les magasins du produit sont listés par défaut : une entrée avec l’`id` de l’un d’eux ne change que les champs qu’elle nomme, et `\"enabled\": false` le désactive. Toute autre entrée ajoute un magasin et nécessite un `type` et une `url`. Utilisez **Monter** et **Descendre** dans **Extensions: Gérer les magasins...** pour définir la priorité. Le premier magasin activé qui contient l’extension demandée l’emporte. Les magasins du produit absents de cette liste viennent en premier.",
+			"window.appIcon": "Nightwire : l’aspect de l’icône du Dock. Elle suit l’apparence claire ou sombre du système ; le Finder et le Launchpad gardent l’icône par défaut.",
 			"window.appIcon.bars": "Trois barres inclinées en dégradé, en retrait comme des lignes de code, sur un fond noir.",
 			"window.appIcon.barsCream": "Les trois barres sur un fond crème, noir en mode sombre.",
-			"window.appIcon.default": "L’icône RSCode : un curseur bloc incliné avec deux yeux sur un fond orange.",
-			"window.glass.blur": "RSCode : la **force du flou** de KWin (Configuration du système → Effets de bureau → Flou, de `1` à `15`) lorsqu’un thème de verre est actif. Une valeur plus basse réduit le flou ; `0` ne modifie pas le réglage du bureau. La valeur propre au bureau est rétablie à la fin du remplacement. KDE Plasma uniquement.",
-			"window.glass.opacity": "RSCode : le pourcentage de la transparence propre à un thème de verre que la fenêtre conserve. `100` conserve les couleurs du thème ; une valeur plus basse laisse davantage voir le bureau derrière le flou. Seul un thème avec un `modernUI.shellBackground` translucide est concerné."
+			"window.appIcon.default": "L’icône Nightwire : un curseur bloc incliné avec deux yeux sur un fond orange.",
+			"window.glass.blur": "Nightwire : la **force du flou** de KWin (Configuration du système → Effets de bureau → Flou, de `1` à `15`) lorsqu’un thème de verre est actif. Une valeur plus basse réduit le flou ; `0` ne modifie pas le réglage du bureau. La valeur propre au bureau est rétablie à la fin du remplacement. KDE Plasma uniquement.",
+			"window.glass.opacity": "Nightwire : le pourcentage de la transparence propre à un thème de verre que la fenêtre conserve. `100` conserve les couleurs du thème ; une valeur plus basse laisse davantage voir le bureau derrière le flou. Seul un thème avec un `modernUI.shellBackground` translucide est concerné."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Activer/désactiver le commentaire de bloc autour des lignes"
@@ -1010,11 +1010,11 @@
 			"manyUpdates": "Des mises à jour sont disponibles pour {0} extensions.",
 			"noStoreForInstall": "Impossible d’installer l’extension « {0} », car aucun magasin d’extensions n’est activé. Activez-en un dans Extensions: Gérer les magasins...",
 			"noStores": "Aucun magasin n’est activé.",
-			"notAvailable": "Non disponible dans RSCode : {0}",
+			"notAvailable": "Non disponible dans Nightwire : {0}",
 			"oneUpdate": "Une mise à jour est disponible pour 1 extension.",
 			"profileNotInstalled": "Extensions du profil qui n’ont pas été installées :\n{0}",
 			"publisherOnRegistry": "{0} sur {1}",
-			"recommends": "RSCode recommande l’extension « {0} » de « {1} ».",
+			"recommends": "Nightwire recommande l’extension « {0} » de « {1} ».",
 			"registryChanged": "Le registre a changé pendant l’installation. Sélectionnez à nouveau l’extension.",
 			"signaturesOff": "Le magasin « {0} » ne vérifie plus les signatures : ses extensions s’installent sans vérification de signature.",
 			"signedCatalog": "Le registre « {0} » a signé le catalogue. Vérifiez les éditeurs séparément.",
@@ -1249,13 +1249,13 @@
 	},
 	"it": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: gli store delle estensioni, in cui si cerca contemporaneamente e a cui viene chiesta un'estensione in quest'ordine. Un'estensione installata si aggiorna solo dallo store da cui proviene. Gli store del prodotto sono elencati per impostazione predefinita: una voce con l'`id` di uno di essi modifica solo i campi che indica e `\"enabled\": false` lo disattiva. Qualsiasi altra voce aggiunge uno store e richiede `type` e `url`. Usare **Sposta su** e **Sposta giù** in **Estensioni: Gestisci store...** per impostare la priorità. Prevale il primo store abilitato che contiene l'estensione richiesta. Gli store del prodotto omessi da questo elenco vengono per primi.",
-			"window.appIcon": "RSCode: l'aspetto dell'icona nel Dock. Segue l'aspetto chiaro o scuro del sistema; il Finder e Launchpad mantengono l'icona predefinita.",
+			"extensions.stores": "Nightwire: gli store delle estensioni, in cui si cerca contemporaneamente e a cui viene chiesta un'estensione in quest'ordine. Un'estensione installata si aggiorna solo dallo store da cui proviene. Gli store del prodotto sono elencati per impostazione predefinita: una voce con l'`id` di uno di essi modifica solo i campi che indica e `\"enabled\": false` lo disattiva. Qualsiasi altra voce aggiunge uno store e richiede `type` e `url`. Usare **Sposta su** e **Sposta giù** in **Estensioni: Gestisci store...** per impostare la priorità. Prevale il primo store abilitato che contiene l'estensione richiesta. Gli store del prodotto omessi da questo elenco vengono per primi.",
+			"window.appIcon": "Nightwire: l'aspetto dell'icona nel Dock. Segue l'aspetto chiaro o scuro del sistema; il Finder e Launchpad mantengono l'icona predefinita.",
 			"window.appIcon.bars": "Tre barre inclinate sfumate, rientrate come righe di codice, su sfondo nero.",
 			"window.appIcon.barsCream": "Le tre barre su sfondo crema, nero in modalità scura.",
-			"window.appIcon.default": "L'icona di RSCode: un cursore a blocco inclinato con due occhi su sfondo arancione.",
-			"window.glass.blur": "RSCode: l'**intensità della sfocatura** di KWin (Impostazioni di sistema → Effetti del desktop → Sfocatura, da `1` a `15`) mentre è attivo un tema vetro. Un valore più basso sfoca meno; `0` lascia invariata l'impostazione del desktop. Il valore proprio del desktop viene ripristinato al termine della sostituzione. Solo KDE Plasma.",
-			"window.glass.opacity": "RSCode: la percentuale della trasparenza propria di un tema vetro mantenuta dalla finestra. `100` mantiene i colori del tema; un valore più basso lascia vedere di più il desktop dietro la sfocatura. Riguarda solo un tema con un `modernUI.shellBackground` traslucido."
+			"window.appIcon.default": "L'icona di Nightwire: un cursore a blocco inclinato con due occhi su sfondo arancione.",
+			"window.glass.blur": "Nightwire: l'**intensità della sfocatura** di KWin (Impostazioni di sistema → Effetti del desktop → Sfocatura, da `1` a `15`) mentre è attivo un tema vetro. Un valore più basso sfoca meno; `0` lascia invariata l'impostazione del desktop. Il valore proprio del desktop viene ripristinato al termine della sostituzione. Solo KDE Plasma.",
+			"window.glass.opacity": "Nightwire: la percentuale della trasparenza propria di un tema vetro mantenuta dalla finestra. `100` mantiene i colori del tema; un valore più basso lascia vedere di più il desktop dietro la sfocatura. Riguarda solo un tema con un `modernUI.shellBackground` traslucido."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Attiva/disattiva commento per il blocco intorno alle righe"
@@ -1322,11 +1322,11 @@
 			"manyUpdates": "Sono disponibili aggiornamenti per {0} estensioni.",
 			"noStoreForInstall": "Non è possibile installare l'estensione '{0}' perché non è abilitato alcuno store delle estensioni. Abilitarne uno in Estensioni: Gestisci store...",
 			"noStores": "Nessuno store abilitato.",
-			"notAvailable": "Non disponibile in RSCode: {0}",
+			"notAvailable": "Non disponibile in Nightwire: {0}",
 			"oneUpdate": "È disponibile un aggiornamento per 1 estensione.",
 			"profileNotInstalled": "Estensioni del profilo che non sono state installate:\n{0}",
 			"publisherOnRegistry": "{0} su {1}",
-			"recommends": "RSCode consiglia l'estensione '{0}' di '{1}'.",
+			"recommends": "Nightwire consiglia l'estensione '{0}' di '{1}'.",
 			"registryChanged": "Il registro è cambiato durante l'installazione. Selezionare di nuovo l'estensione.",
 			"signaturesOff": "Lo store '{0}' non controlla più le firme: le sue estensioni vengono installate senza controllo della firma.",
 			"signedCatalog": "Il registro '{0}' ha firmato il catalogo. Verificare gli editori separatamente.",
@@ -1561,13 +1561,13 @@
 	},
 	"ja": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: 拡張機能ストア。まとめて検索され、拡張機能はこの順序で問い合わせられます。インストール済みの拡張機能は、取得元のストアからのみ更新されます。製品のストアは既定で一覧に含まれています。そのいずれかの `id` を持つエントリは指定したフィールドだけを変更し、`\"enabled\": false` でオフになります。その他のエントリはストアを追加し、`type` と `url` が必要です。優先順位を設定するには、**拡張機能: ストアの管理...** の **上に移動** と **下に移動** を使用します。要求された拡張機能がある最初の有効なストアが使用されます。この一覧にない製品のストアは先頭になります。",
-			"window.appIcon": "RSCode: Dock アイコンの外観。システムのライトまたはダークの外観に従います。Finder と Launchpad では既定のアイコンのままです。",
+			"extensions.stores": "Nightwire: 拡張機能ストア。まとめて検索され、拡張機能はこの順序で問い合わせられます。インストール済みの拡張機能は、取得元のストアからのみ更新されます。製品のストアは既定で一覧に含まれています。そのいずれかの `id` を持つエントリは指定したフィールドだけを変更し、`\"enabled\": false` でオフになります。その他のエントリはストアを追加し、`type` と `url` が必要です。優先順位を設定するには、**拡張機能: ストアの管理...** の **上に移動** と **下に移動** を使用します。要求された拡張機能がある最初の有効なストアが使用されます。この一覧にない製品のストアは先頭になります。",
+			"window.appIcon": "Nightwire: Dock アイコンの外観。システムのライトまたはダークの外観に従います。Finder と Launchpad では既定のアイコンのままです。",
 			"window.appIcon.bars": "黒い背景に、コードの行のようにインデントされた 3 本の斜めのグラデーション バー。",
 			"window.appIcon.barsCream": "クリーム色の背景に 3 本のバー。ダーク モードでは背景が黒になります。",
-			"window.appIcon.default": "RSCode アイコン: オレンジ色の背景に、2 つの目が付いた斜めのブロック カーソル。",
-			"window.glass.blur": "RSCode: ガラス テーマがアクティブな間の KWin の **ぼかしの強さ** (システム設定 → デスクトップ効果 → ぼかし、`1` から `15`)。値が小さいほどぼかしが弱くなり、`0` ではデスクトップの設定を変更しません。上書きが終わるとデスクトップ自体の値に戻ります。KDE Plasma のみ。",
-			"window.glass.opacity": "RSCode: ガラス テーマ自体の透明度のうち、ウィンドウが保持する割合 (%)。`100` ではテーマの色を保持し、値を小さくするとぼかしの背後のデスクトップがより見えるようになります。半透明の `modernUI.shellBackground` を持つテーマにのみ影響します。"
+			"window.appIcon.default": "Nightwire アイコン: オレンジ色の背景に、2 つの目が付いた斜めのブロック カーソル。",
+			"window.glass.blur": "Nightwire: ガラス テーマがアクティブな間の KWin の **ぼかしの強さ** (システム設定 → デスクトップ効果 → ぼかし、`1` から `15`)。値が小さいほどぼかしが弱くなり、`0` ではデスクトップの設定を変更しません。上書きが終わるとデスクトップ自体の値に戻ります。KDE Plasma のみ。",
+			"window.glass.opacity": "Nightwire: ガラス テーマ自体の透明度のうち、ウィンドウが保持する割合 (%)。`100` ではテーマの色を保持し、値を小さくするとぼかしの背後のデスクトップがより見えるようになります。半透明の `modernUI.shellBackground` を持つテーマにのみ影響します。"
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "行を囲むブロック コメントの切り替え"
@@ -1634,11 +1634,11 @@
 			"manyUpdates": "{0} 個の拡張機能に利用可能な更新プログラムがあります。",
 			"noStoreForInstall": "有効な拡張機能ストアがないため、拡張機能 '{0}' をインストールできません。[拡張機能: ストアの管理...] でストアを有効にしてください。",
 			"noStores": "有効なストアがありません。",
-			"notAvailable": "RSCode では使用できません: {0}",
+			"notAvailable": "Nightwire では使用できません: {0}",
 			"oneUpdate": "1 個の拡張機能に利用可能な更新プログラムがあります。",
 			"profileNotInstalled": "プロファイルの拡張機能のうち、インストールされなかったもの:\n{0}",
 			"publisherOnRegistry": "{1} の {0}",
-			"recommends": "RSCode では、'{1}' の拡張機能 '{0}' をお勧めします。",
+			"recommends": "Nightwire では、'{1}' の拡張機能 '{0}' をお勧めします。",
 			"registryChanged": "インストール中にレジストリが変更されました。拡張機能をもう一度選択してください。",
 			"signaturesOff": "ストア '{0}' は署名を確認しなくなりました。このストアの拡張機能は署名を確認せずにインストールされます。",
 			"signedCatalog": "レジストリ '{0}' がカタログに署名しました。発行元は個別に確認してください。",
@@ -1873,13 +1873,13 @@
 	},
 	"ko": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: 함께 검색되고 이 순서대로 확장을 조회하는 확장 스토어입니다. 설치된 확장은 가져온 스토어에서만 업데이트됩니다. 제품의 스토어는 기본적으로 나열됩니다. 그중 하나의 `id`가 있는 항목은 지정한 필드만 변경하고, `\"enabled\": false`는 해당 스토어를 끕니다. 다른 항목은 스토어를 추가하며 `type`과 `url`이 필요합니다. 우선 순위를 설정하려면 **확장: 스토어 관리...**에서 **위로 이동**과 **아래로 이동**을 사용하세요. 요청한 확장이 있는 첫 번째 사용 가능한 스토어가 사용됩니다. 이 목록에서 생략된 제품 스토어는 맨 앞에 옵니다.",
-			"window.appIcon": "RSCode: Dock 아이콘의 모양입니다. 시스템의 밝은 모양 또는 어두운 모양을 따르며, Finder와 Launchpad는 기본 아이콘을 유지합니다.",
+			"extensions.stores": "Nightwire: 함께 검색되고 이 순서대로 확장을 조회하는 확장 스토어입니다. 설치된 확장은 가져온 스토어에서만 업데이트됩니다. 제품의 스토어는 기본적으로 나열됩니다. 그중 하나의 `id`가 있는 항목은 지정한 필드만 변경하고, `\"enabled\": false`는 해당 스토어를 끕니다. 다른 항목은 스토어를 추가하며 `type`과 `url`이 필요합니다. 우선 순위를 설정하려면 **확장: 스토어 관리...**에서 **위로 이동**과 **아래로 이동**을 사용하세요. 요청한 확장이 있는 첫 번째 사용 가능한 스토어가 사용됩니다. 이 목록에서 생략된 제품 스토어는 맨 앞에 옵니다.",
+			"window.appIcon": "Nightwire: Dock 아이콘의 모양입니다. 시스템의 밝은 모양 또는 어두운 모양을 따르며, Finder와 Launchpad는 기본 아이콘을 유지합니다.",
 			"window.appIcon.bars": "검은색 배경에 코드 줄처럼 들여쓴 기울어진 그라데이션 막대 세 개입니다.",
 			"window.appIcon.barsCream": "크림색 배경의 막대 세 개이며, 어두운 모드에서는 배경이 검은색입니다.",
-			"window.appIcon.default": "RSCode 아이콘: 주황색 배경에 두 눈이 있는 기울어진 블록 커서입니다.",
-			"window.glass.blur": "RSCode: 유리 테마가 활성화된 동안 KWin의 **흐림 강도**입니다(시스템 설정 → 데스크톱 효과 → 흐림, `1`~`15`). 값이 낮을수록 덜 흐려지며, `0`은 데스크톱 설정을 그대로 둡니다. 재정의가 끝나면 데스크톱의 원래 값이 복원됩니다. KDE Plasma 전용입니다.",
-			"window.glass.opacity": "RSCode: 창이 유지하는 유리 테마 자체 투명도의 백분율입니다. `100`은 테마의 색을 유지하고, 값이 낮을수록 흐림 뒤로 데스크톱이 더 많이 보입니다. 반투명 `modernUI.shellBackground`가 있는 테마에만 적용됩니다."
+			"window.appIcon.default": "Nightwire 아이콘: 주황색 배경에 두 눈이 있는 기울어진 블록 커서입니다.",
+			"window.glass.blur": "Nightwire: 유리 테마가 활성화된 동안 KWin의 **흐림 강도**입니다(시스템 설정 → 데스크톱 효과 → 흐림, `1`~`15`). 값이 낮을수록 덜 흐려지며, `0`은 데스크톱 설정을 그대로 둡니다. 재정의가 끝나면 데스크톱의 원래 값이 복원됩니다. KDE Plasma 전용입니다.",
+			"window.glass.opacity": "Nightwire: 창이 유지하는 유리 테마 자체 투명도의 백분율입니다. `100`은 테마의 색을 유지하고, 값이 낮을수록 흐림 뒤로 데스크톱이 더 많이 보입니다. 반투명 `modernUI.shellBackground`가 있는 테마에만 적용됩니다."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "줄 주위에 블록 주석 설정/해제"
@@ -1946,11 +1946,11 @@
 			"manyUpdates": "{0}개 확장에 사용 가능한 업데이트가 있습니다.",
 			"noStoreForInstall": "사용하도록 설정된 확장 스토어가 없으므로 '{0}' 확장을 설치할 수 없습니다. 확장: 스토어 관리...에서 스토어를 사용하도록 설정하세요.",
 			"noStores": "사용하도록 설정된 스토어가 없습니다.",
-			"notAvailable": "RSCode에서 사용할 수 없음: {0}",
+			"notAvailable": "Nightwire에서 사용할 수 없음: {0}",
 			"oneUpdate": "1개 확장에 사용 가능한 업데이트가 있습니다.",
 			"profileNotInstalled": "설치되지 않은 프로필의 확장:\n{0}",
 			"publisherOnRegistry": "{1}의 {0}",
-			"recommends": "RSCode에서는 '{1}'의 '{0}' 확장을 권장합니다.",
+			"recommends": "Nightwire에서는 '{1}'의 '{0}' 확장을 권장합니다.",
 			"registryChanged": "설치하는 동안 레지스트리가 변경되었습니다. 확장을 다시 선택하세요.",
 			"signaturesOff": "'{0}' 스토어는 더 이상 서명을 확인하지 않습니다. 이 스토어의 확장은 서명 확인 없이 설치됩니다.",
 			"signedCatalog": "레지스트리 '{0}'이(가) 카탈로그에 서명했습니다. 게시자는 별도로 검토하세요.",
@@ -2185,13 +2185,13 @@
 	},
 	"pl": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: magazyny rozszerzeń, przeszukiwane razem i pytane o rozszerzenie w tej kolejności. Zainstalowane rozszerzenie aktualizuje się tylko z magazynu, z którego pochodzi. Magazyny produktu są na liście domyślnie: wpis z `id` jednego z nich zmienia tylko podane pola, a `\"enabled\": false` go wyłącza. Każdy inny wpis dodaje magazyn i wymaga pól `type` i `url`. Aby ustawić priorytet, użyj poleceń **Przenieś w górę** i **Przenieś w dół** w **Rozszerzenia: Zarządzaj magazynami...**. Wygrywa pierwszy włączony magazyn, który ma żądane rozszerzenie. Magazyny produktu pominięte na tej liście są na początku.",
-			"window.appIcon": "RSCode: wygląd ikony w Docku. Dostosowuje się do jasnego lub ciemnego wyglądu systemu; Finder i Launchpad zachowują ikonę domyślną.",
+			"extensions.stores": "Nightwire: magazyny rozszerzeń, przeszukiwane razem i pytane o rozszerzenie w tej kolejności. Zainstalowane rozszerzenie aktualizuje się tylko z magazynu, z którego pochodzi. Magazyny produktu są na liście domyślnie: wpis z `id` jednego z nich zmienia tylko podane pola, a `\"enabled\": false` go wyłącza. Każdy inny wpis dodaje magazyn i wymaga pól `type` i `url`. Aby ustawić priorytet, użyj poleceń **Przenieś w górę** i **Przenieś w dół** w **Rozszerzenia: Zarządzaj magazynami...**. Wygrywa pierwszy włączony magazyn, który ma żądane rozszerzenie. Magazyny produktu pominięte na tej liście są na początku.",
+			"window.appIcon": "Nightwire: wygląd ikony w Docku. Dostosowuje się do jasnego lub ciemnego wyglądu systemu; Finder i Launchpad zachowują ikonę domyślną.",
 			"window.appIcon.bars": "Trzy pochylone gradientowe paski z wcięciami jak wiersze kodu, na czarnym tle.",
 			"window.appIcon.barsCream": "Trzy paski na kremowym tle, czarnym w trybie ciemnym.",
-			"window.appIcon.default": "Ikona RSCode: pochylony kursor blokowy z dwojgiem oczu na pomarańczowym tle.",
-			"window.glass.blur": "RSCode: **siła rozmycia** programu KWin (Ustawienia systemowe → Efekty pulpitu → Rozmycie, od `1` do `15`), gdy aktywny jest motyw szklany. Niższa wartość to mniejsze rozmycie; `0` nie zmienia ustawienia pulpitu. Gdy zastąpienie się kończy, wraca wartość pulpitu. Tylko KDE Plasma.",
-			"window.glass.opacity": "RSCode: procent własnej przezroczystości motywu szklanego, który zachowuje okno. Wartość `100` zachowuje kolory motywu; niższa przepuszcza więcej pulpitu za rozmyciem. Dotyczy tylko motywu z półprzezroczystym kolorem `modernUI.shellBackground`."
+			"window.appIcon.default": "Ikona Nightwire: pochylony kursor blokowy z dwojgiem oczu na pomarańczowym tle.",
+			"window.glass.blur": "Nightwire: **siła rozmycia** programu KWin (Ustawienia systemowe → Efekty pulpitu → Rozmycie, od `1` do `15`), gdy aktywny jest motyw szklany. Niższa wartość to mniejsze rozmycie; `0` nie zmienia ustawienia pulpitu. Gdy zastąpienie się kończy, wraca wartość pulpitu. Tylko KDE Plasma.",
+			"window.glass.opacity": "Nightwire: procent własnej przezroczystości motywu szklanego, który zachowuje okno. Wartość `100` zachowuje kolory motywu; niższa przepuszcza więcej pulpitu za rozmyciem. Dotyczy tylko motywu z półprzezroczystym kolorem `modernUI.shellBackground`."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Przełącz komentarz blokowy wokół wierszy"
@@ -2258,11 +2258,11 @@
 			"manyUpdates": "Liczba rozszerzeń z dostępnymi aktualizacjami: {0}.",
 			"noStoreForInstall": "Nie można zainstalować rozszerzenia „{0}”, ponieważ żaden magazyn rozszerzeń nie jest włączony. Włącz magazyn w poleceniu Rozszerzenia: Zarządzaj magazynami...",
 			"noStores": "Żaden magazyn nie jest włączony.",
-			"notAvailable": "Niedostępne w RSCode: {0}",
+			"notAvailable": "Niedostępne w Nightwire: {0}",
 			"oneUpdate": "1 rozszerzenie ma dostępną aktualizację.",
 			"profileNotInstalled": "Rozszerzenia profilu, które nie zostały zainstalowane:\n{0}",
 			"publisherOnRegistry": "{0} w {1}",
-			"recommends": "RSCode zaleca rozszerzenie „{0}” od wydawcy „{1}”.",
+			"recommends": "Nightwire zaleca rozszerzenie „{0}” od wydawcy „{1}”.",
 			"registryChanged": "Rejestr zmienił się podczas instalacji. Wybierz rozszerzenie ponownie.",
 			"signaturesOff": "Magazyn „{0}” nie sprawdza już podpisów: jego rozszerzenia są instalowane bez sprawdzania podpisu.",
 			"signedCatalog": "Rejestr „{0}” podpisał katalog. Wydawców sprawdź osobno.",
@@ -2497,13 +2497,13 @@
 	},
 	"pt-br": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: as lojas de extensões, pesquisadas em conjunto e consultadas sobre uma extensão nesta ordem. Uma extensão instalada é atualizada somente pela loja de onde veio. As lojas do produto são listadas por padrão: uma entrada com o `id` de uma delas altera apenas os campos que indica, e `\"enabled\": false` a desativa. Qualquer outra entrada adiciona uma loja e precisa de `type` e `url`. Use **Mover para Cima** e **Mover para Baixo** em **Extensões: Gerenciar Lojas...** para definir a prioridade. Vence a primeira loja habilitada que tenha a extensão solicitada. As lojas do produto omitidas desta lista vêm primeiro.",
-			"window.appIcon": "RSCode: a aparência do ícone do Dock. Ele segue a aparência clara ou escura do sistema; o Finder e o Launchpad mantêm o ícone padrão.",
+			"extensions.stores": "Nightwire: as lojas de extensões, pesquisadas em conjunto e consultadas sobre uma extensão nesta ordem. Uma extensão instalada é atualizada somente pela loja de onde veio. As lojas do produto são listadas por padrão: uma entrada com o `id` de uma delas altera apenas os campos que indica, e `\"enabled\": false` a desativa. Qualquer outra entrada adiciona uma loja e precisa de `type` e `url`. Use **Mover para Cima** e **Mover para Baixo** em **Extensões: Gerenciar Lojas...** para definir a prioridade. Vence a primeira loja habilitada que tenha a extensão solicitada. As lojas do produto omitidas desta lista vêm primeiro.",
+			"window.appIcon": "Nightwire: a aparência do ícone do Dock. Ele segue a aparência clara ou escura do sistema; o Finder e o Launchpad mantêm o ícone padrão.",
 			"window.appIcon.bars": "Três barras inclinadas em gradiente, recuadas como linhas de código, sobre um fundo preto.",
 			"window.appIcon.barsCream": "As três barras sobre um fundo creme, preto no modo escuro.",
-			"window.appIcon.default": "O ícone do RSCode: um cursor de bloco inclinado com dois olhos sobre um fundo laranja.",
-			"window.glass.blur": "RSCode: a **intensidade do desfoque** do KWin (Configurações do Sistema → Efeitos da área de trabalho → Desfoque, de `1` a `15`) enquanto um tema de vidro está ativo. Um valor menor desfoca menos; `0` não altera a configuração da área de trabalho. O valor próprio da área de trabalho volta quando a substituição termina. Somente KDE Plasma.",
-			"window.glass.opacity": "RSCode: a porcentagem da transparência própria de um tema de vidro que a janela mantém. `100` mantém as cores do tema; um valor menor deixa ver mais da área de trabalho atrás do desfoque. Afeta somente um tema com um `modernUI.shellBackground` translúcido."
+			"window.appIcon.default": "O ícone do Nightwire: um cursor de bloco inclinado com dois olhos sobre um fundo laranja.",
+			"window.glass.blur": "Nightwire: a **intensidade do desfoque** do KWin (Configurações do Sistema → Efeitos da área de trabalho → Desfoque, de `1` a `15`) enquanto um tema de vidro está ativo. Um valor menor desfoca menos; `0` não altera a configuração da área de trabalho. O valor próprio da área de trabalho volta quando a substituição termina. Somente KDE Plasma.",
+			"window.glass.opacity": "Nightwire: a porcentagem da transparência própria de um tema de vidro que a janela mantém. `100` mantém as cores do tema; um valor menor deixa ver mais da área de trabalho atrás do desfoque. Afeta somente um tema com um `modernUI.shellBackground` translúcido."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Ativar/Desativar Comentário de Bloco ao Redor das Linhas"
@@ -2570,11 +2570,11 @@
 			"manyUpdates": "{0} extensões têm atualizações disponíveis.",
 			"noStoreForInstall": "A extensão '{0}' não pode ser instalada porque nenhuma loja de extensões está habilitada. Habilite uma em Extensões: Gerenciar Lojas...",
 			"noStores": "Nenhuma loja está habilitada.",
-			"notAvailable": "Não disponível no RSCode: {0}",
+			"notAvailable": "Não disponível no Nightwire: {0}",
 			"oneUpdate": "1 extensão tem uma atualização disponível.",
 			"profileNotInstalled": "Extensões do perfil que não foram instaladas:\n{0}",
 			"publisherOnRegistry": "{0} em {1}",
-			"recommends": "O RSCode recomenda a extensão '{0}' de '{1}'.",
+			"recommends": "O Nightwire recomenda a extensão '{0}' de '{1}'.",
 			"registryChanged": "O registro mudou durante a instalação. Selecione a extensão novamente.",
 			"signaturesOff": "A loja '{0}' não verifica mais as assinaturas: suas extensões são instaladas sem verificação de assinatura.",
 			"signedCatalog": "O registro '{0}' assinou o catálogo. Revise os editores separadamente.",
@@ -2809,13 +2809,13 @@
 	},
 	"ru": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: магазины расширений, поиск по которым выполняется вместе и у которых расширение запрашивается в этом порядке. Установленное расширение обновляется только из того магазина, из которого оно получено. Магазины продукта указаны в списке по умолчанию: запись с `id` одного из них меняет только указанные поля, а `\"enabled\": false` отключает его. Любая другая запись добавляет магазин и требует `type` и `url`. Чтобы задать приоритет, используйте команды **Переместить вверх** и **Переместить вниз** в разделе **Расширения: Управление магазинами...**. Используется первый включенный магазин, в котором есть запрошенное расширение. Магазины продукта, не указанные в этом списке, идут первыми.",
-			"window.appIcon": "RSCode: вид значка в Dock. Он следует светлому или темному оформлению системы; Finder и Launchpad сохраняют значок по умолчанию.",
+			"extensions.stores": "Nightwire: магазины расширений, поиск по которым выполняется вместе и у которых расширение запрашивается в этом порядке. Установленное расширение обновляется только из того магазина, из которого оно получено. Магазины продукта указаны в списке по умолчанию: запись с `id` одного из них меняет только указанные поля, а `\"enabled\": false` отключает его. Любая другая запись добавляет магазин и требует `type` и `url`. Чтобы задать приоритет, используйте команды **Переместить вверх** и **Переместить вниз** в разделе **Расширения: Управление магазинами...**. Используется первый включенный магазин, в котором есть запрошенное расширение. Магазины продукта, не указанные в этом списке, идут первыми.",
+			"window.appIcon": "Nightwire: вид значка в Dock. Он следует светлому или темному оформлению системы; Finder и Launchpad сохраняют значок по умолчанию.",
 			"window.appIcon.bars": "Три наклонные полосы с градиентом и отступами, как у строк кода, на черном фоне.",
 			"window.appIcon.barsCream": "Три полосы на кремовом фоне, черном в темном режиме.",
-			"window.appIcon.default": "Значок RSCode: наклонный блочный курсор с двумя глазами на оранжевом фоне.",
-			"window.glass.blur": "RSCode: **сила размытия** KWin (Параметры системы → Эффекты рабочего стола → Размытие, от `1` до `15`), пока активна стеклянная тема. Чем меньше значение, тем слабее размытие; `0` не меняет параметр рабочего стола. Когда переопределение заканчивается, возвращается собственное значение рабочего стола. Только KDE Plasma.",
-			"window.glass.opacity": "RSCode: процент собственной прозрачности стеклянной темы, который сохраняет окно. Значение `100` сохраняет цвета темы; меньшее значение сильнее показывает рабочий стол за размытием. Влияет только на тему с полупрозрачным цветом `modernUI.shellBackground`."
+			"window.appIcon.default": "Значок Nightwire: наклонный блочный курсор с двумя глазами на оранжевом фоне.",
+			"window.glass.blur": "Nightwire: **сила размытия** KWin (Параметры системы → Эффекты рабочего стола → Размытие, от `1` до `15`), пока активна стеклянная тема. Чем меньше значение, тем слабее размытие; `0` не меняет параметр рабочего стола. Когда переопределение заканчивается, возвращается собственное значение рабочего стола. Только KDE Plasma.",
+			"window.glass.opacity": "Nightwire: процент собственной прозрачности стеклянной темы, который сохраняет окно. Значение `100` сохраняет цвета темы; меньшее значение сильнее показывает рабочий стол за размытием. Влияет только на тему с полупрозрачным цветом `modernUI.shellBackground`."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Переключить блочный комментарий вокруг строк"
@@ -2882,11 +2882,11 @@
 			"manyUpdates": "Расширений с доступными обновлениями: {0}.",
 			"noStoreForInstall": "Не удается установить расширение \"{0}\", так как не включен ни один магазин расширений. Включите магазин в разделе \"Расширения: Управление магазинами...\".",
 			"noStores": "Нет включенных магазинов.",
-			"notAvailable": "Недоступно в RSCode: {0}",
+			"notAvailable": "Недоступно в Nightwire: {0}",
 			"oneUpdate": "Для 1 расширения доступно обновление.",
 			"profileNotInstalled": "Расширения профиля, которые не были установлены:\n{0}",
 			"publisherOnRegistry": "{0} в {1}",
-			"recommends": "RSCode рекомендует расширение \"{0}\" от \"{1}\".",
+			"recommends": "Nightwire рекомендует расширение \"{0}\" от \"{1}\".",
 			"registryChanged": "Реестр изменился во время установки. Выберите расширение еще раз.",
 			"signaturesOff": "Магазин \"{0}\" больше не проверяет подписи: его расширения устанавливаются без проверки подписи.",
 			"signedCatalog": "Реестр \"{0}\" подписал каталог. Проверьте издателей отдельно.",
@@ -3121,13 +3121,13 @@
 	},
 	"tr": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: Birlikte aranan ve bir uzantı için bu sırayla sorulan uzantı mağazaları. Yüklü bir uzantı yalnızca geldiği mağazadan güncelleştirilir. Ürünün mağazaları varsayılan olarak listelenir: bunlardan birinin `id` değerine sahip bir girdi yalnızca belirttiği alanları değiştirir ve `\"enabled\": false` onu kapatır. Diğer her girdi bir mağaza ekler ve `type` ile `url` gerektirir. Önceliği ayarlamak için **Uzantılar: Mağazaları Yönet...** içindeki **Yukarı Taşı** ve **Aşağı Taşı** komutlarını kullanın. İstenen uzantıya sahip ilk etkin mağaza kullanılır. Bu listede yer almayan ürün mağazaları önce gelir.",
-			"window.appIcon": "RSCode: Dock simgesinin görünümü. Sistemin açık veya koyu görünümünü izler; Finder ve Launchpad varsayılan simgeyi korur.",
+			"extensions.stores": "Nightwire: Birlikte aranan ve bir uzantı için bu sırayla sorulan uzantı mağazaları. Yüklü bir uzantı yalnızca geldiği mağazadan güncelleştirilir. Ürünün mağazaları varsayılan olarak listelenir: bunlardan birinin `id` değerine sahip bir girdi yalnızca belirttiği alanları değiştirir ve `\"enabled\": false` onu kapatır. Diğer her girdi bir mağaza ekler ve `type` ile `url` gerektirir. Önceliği ayarlamak için **Uzantılar: Mağazaları Yönet...** içindeki **Yukarı Taşı** ve **Aşağı Taşı** komutlarını kullanın. İstenen uzantıya sahip ilk etkin mağaza kullanılır. Bu listede yer almayan ürün mağazaları önce gelir.",
+			"window.appIcon": "Nightwire: Dock simgesinin görünümü. Sistemin açık veya koyu görünümünü izler; Finder ve Launchpad varsayılan simgeyi korur.",
 			"window.appIcon.bars": "Siyah arka plan üzerinde, kod satırları gibi girintili üç eğik gradyan çubuk.",
 			"window.appIcon.barsCream": "Krem rengi arka plan üzerinde üç çubuk; koyu modda arka plan siyahtır.",
-			"window.appIcon.default": "RSCode simgesi: turuncu arka plan üzerinde iki gözlü eğik bir blok imleç.",
-			"window.glass.blur": "RSCode: Bir cam tema etkinken KWin'in **bulanıklık gücü** (Sistem Ayarları → Masaüstü Efektleri → Bulanıklaştır, `1` ile `15` arası). Daha düşük değer daha az bulanıklık demektir; `0` masaüstünün ayarını değiştirmez. Geçersiz kılma sona erdiğinde masaüstünün kendi değeri geri gelir. Yalnızca KDE Plasma.",
-			"window.glass.opacity": "RSCode: Pencerenin, bir cam temanın kendi saydamlığından koruduğu yüzde. `100` temanın renklerini korur; daha düşük bir değer bulanıklığın arkasındaki masaüstünü daha çok gösterir. Yalnızca yarı saydam `modernUI.shellBackground` rengine sahip temalar etkilenir."
+			"window.appIcon.default": "Nightwire simgesi: turuncu arka plan üzerinde iki gözlü eğik bir blok imleç.",
+			"window.glass.blur": "Nightwire: Bir cam tema etkinken KWin'in **bulanıklık gücü** (Sistem Ayarları → Masaüstü Efektleri → Bulanıklaştır, `1` ile `15` arası). Daha düşük değer daha az bulanıklık demektir; `0` masaüstünün ayarını değiştirmez. Geçersiz kılma sona erdiğinde masaüstünün kendi değeri geri gelir. Yalnızca KDE Plasma.",
+			"window.glass.opacity": "Nightwire: Pencerenin, bir cam temanın kendi saydamlığından koruduğu yüzde. `100` temanın renklerini korur; daha düşük bir değer bulanıklığın arkasındaki masaüstünü daha çok gösterir. Yalnızca yarı saydam `modernUI.shellBackground` rengine sahip temalar etkilenir."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Satırların Çevresindeki Blok Açıklamasını Aç/Kapat"
@@ -3194,11 +3194,11 @@
 			"manyUpdates": "{0} uzantı için güncelleştirme var.",
 			"noStoreForInstall": "Hiçbir uzantı mağazası etkin olmadığından '{0}' uzantısı yüklenemiyor. Uzantılar: Mağazaları Yönet... içinden bir mağaza etkinleştirin.",
 			"noStores": "Etkin mağaza yok.",
-			"notAvailable": "RSCode'da kullanılamaz: {0}",
+			"notAvailable": "Nightwire'da kullanılamaz: {0}",
 			"oneUpdate": "1 uzantı için güncelleştirme var.",
 			"profileNotInstalled": "Profilin yüklenmeyen uzantıları:\n{0}",
 			"publisherOnRegistry": "{1} üzerinde {0}",
-			"recommends": "RSCode, '{1}' tarafından yayımlanan '{0}' uzantısını öneriyor.",
+			"recommends": "Nightwire, '{1}' tarafından yayımlanan '{0}' uzantısını öneriyor.",
 			"registryChanged": "Yükleme sırasında kayıt defteri değişti. Uzantıyı yeniden seçin.",
 			"signaturesOff": "'{0}' mağazası artık imzaları denetlemiyor: uzantıları imza denetimi olmadan yüklenir.",
 			"signedCatalog": "'{0}' kayıt defteri kataloğu imzaladı. Yayımcıları ayrıca gözden geçirin.",
@@ -3433,13 +3433,13 @@
 	},
 	"zh-cn": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: 扩展商店，会一起搜索，并按此顺序查询扩展。已安装的扩展仅从其来源商店更新。产品的商店默认列出: 具有其中某个 `id` 的条目只更改其指定的字段，`\"enabled\": false` 会将其关闭。任何其他条目都会添加一个商店，并需要 `type` 和 `url`。使用 **扩展: 管理商店...** 中的 **上移** 和 **下移** 设置优先级。使用第一个包含所请求扩展的已启用商店。此列表中省略的产品商店排在最前面。",
-			"window.appIcon": "RSCode: 程序坞图标的外观。它跟随系统的浅色或深色外观；访达和启动台保留默认图标。",
+			"extensions.stores": "Nightwire: 扩展商店，会一起搜索，并按此顺序查询扩展。已安装的扩展仅从其来源商店更新。产品的商店默认列出: 具有其中某个 `id` 的条目只更改其指定的字段，`\"enabled\": false` 会将其关闭。任何其他条目都会添加一个商店，并需要 `type` 和 `url`。使用 **扩展: 管理商店...** 中的 **上移** 和 **下移** 设置优先级。使用第一个包含所请求扩展的已启用商店。此列表中省略的产品商店排在最前面。",
+			"window.appIcon": "Nightwire: 程序坞图标的外观。它跟随系统的浅色或深色外观；访达和启动台保留默认图标。",
 			"window.appIcon.bars": "黑色背景上三条倾斜的渐变条，像代码行一样缩进。",
 			"window.appIcon.barsCream": "奶油色背景上的三条渐变条，深色模式下背景为黑色。",
-			"window.appIcon.default": "RSCode 图标: 橙色背景上带有两只眼睛的倾斜块状光标。",
-			"window.glass.blur": "RSCode: 玻璃主题处于活动状态时 KWin 的 **模糊强度** (系统设置 → 桌面特效 → 模糊，`1` 到 `15`)。值越低，模糊越少；`0` 不更改桌面的设置。覆盖结束后，会恢复桌面自己的值。仅限 KDE Plasma。",
-			"window.glass.opacity": "RSCode: 窗口保留的玻璃主题自身透明度的百分比。`100` 保留主题的颜色；较低的值会让模糊后面的桌面显示得更多。仅影响具有半透明 `modernUI.shellBackground` 的主题。"
+			"window.appIcon.default": "Nightwire 图标: 橙色背景上带有两只眼睛的倾斜块状光标。",
+			"window.glass.blur": "Nightwire: 玻璃主题处于活动状态时 KWin 的 **模糊强度** (系统设置 → 桌面特效 → 模糊，`1` 到 `15`)。值越低，模糊越少；`0` 不更改桌面的设置。覆盖结束后，会恢复桌面自己的值。仅限 KDE Plasma。",
+			"window.glass.opacity": "Nightwire: 窗口保留的玻璃主题自身透明度的百分比。`100` 保留主题的颜色；较低的值会让模糊后面的桌面显示得更多。仅影响具有半透明 `modernUI.shellBackground` 的主题。"
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "切换行周围的块注释"
@@ -3506,11 +3506,11 @@
 			"manyUpdates": "{0} 个扩展有可用更新。",
 			"noStoreForInstall": "无法安装扩展“{0}”，因为未启用任何扩展商店。请在“扩展: 管理商店...”中启用一个。",
 			"noStores": "未启用任何商店。",
-			"notAvailable": "在 RSCode 中不可用: {0}",
+			"notAvailable": "在 Nightwire 中不可用: {0}",
 			"oneUpdate": "1 个扩展有可用更新。",
 			"profileNotInstalled": "配置文件中未安装的扩展:\n{0}",
 			"publisherOnRegistry": "{1} 上的 {0}",
-			"recommends": "RSCode 推荐来自“{1}”的“{0}”扩展。",
+			"recommends": "Nightwire 推荐来自“{1}”的“{0}”扩展。",
 			"registryChanged": "安装期间注册表发生了更改。请重新选择扩展。",
 			"signaturesOff": "商店“{0}”不再检查签名: 其扩展在不检查签名的情况下安装。",
 			"signedCatalog": "注册表“{0}”已对目录签名。请单独审查发布者。",
@@ -3745,13 +3745,13 @@
 	},
 	"zh-tw": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: 延伸模組市集，會一併搜尋，並依此順序查詢延伸模組。已安裝的延伸模組只會從其來源市集更新。產品的市集預設會列出: 具有其中某個 `id` 的項目只會變更其指定的欄位，`\"enabled\": false` 會將其關閉。任何其他項目都會新增一個市集，且需要 `type` 和 `url`。使用 **延伸模組: 管理市集...** 中的 **上移** 和 **下移** 設定優先順序。會使用第一個具有所要求延伸模組的已啟用市集。此清單中省略的產品市集會排在最前面。",
-			"window.appIcon": "RSCode: Dock 圖示的外觀。它會跟隨系統的淺色或深色外觀；Finder 和啟動台會保留預設圖示。",
+			"extensions.stores": "Nightwire: 延伸模組市集，會一併搜尋，並依此順序查詢延伸模組。已安裝的延伸模組只會從其來源市集更新。產品的市集預設會列出: 具有其中某個 `id` 的項目只會變更其指定的欄位，`\"enabled\": false` 會將其關閉。任何其他項目都會新增一個市集，且需要 `type` 和 `url`。使用 **延伸模組: 管理市集...** 中的 **上移** 和 **下移** 設定優先順序。會使用第一個具有所要求延伸模組的已啟用市集。此清單中省略的產品市集會排在最前面。",
+			"window.appIcon": "Nightwire: Dock 圖示的外觀。它會跟隨系統的淺色或深色外觀；Finder 和啟動台會保留預設圖示。",
 			"window.appIcon.bars": "黑色背景上三條傾斜的漸層長條，像程式碼行一樣縮排。",
 			"window.appIcon.barsCream": "奶油色背景上的三條長條，深色模式下背景為黑色。",
-			"window.appIcon.default": "RSCode 圖示: 橘色背景上有兩隻眼睛的傾斜區塊游標。",
-			"window.glass.blur": "RSCode: 玻璃佈景主題使用中時 KWin 的 **模糊強度** (系統設定 → 桌面效果 → 模糊，`1` 到 `15`)。值越低，模糊越少；`0` 不會變更桌面的設定。覆寫結束後，會還原桌面自己的值。僅限 KDE Plasma。",
-			"window.glass.opacity": "RSCode: 視窗保留的玻璃佈景主題本身透明度的百分比。`100` 會保留佈景主題的色彩；較低的值會讓模糊後方的桌面顯示得更多。只會影響具有半透明 `modernUI.shellBackground` 的佈景主題。"
+			"window.appIcon.default": "Nightwire 圖示: 橘色背景上有兩隻眼睛的傾斜區塊游標。",
+			"window.glass.blur": "Nightwire: 玻璃佈景主題使用中時 KWin 的 **模糊強度** (系統設定 → 桌面效果 → 模糊，`1` 到 `15`)。值越低，模糊越少；`0` 不會變更桌面的設定。覆寫結束後，會還原桌面自己的值。僅限 KDE Plasma。",
+			"window.glass.opacity": "Nightwire: 視窗保留的玻璃佈景主題本身透明度的百分比。`100` 會保留佈景主題的色彩；較低的值會讓模糊後方的桌面顯示得更多。只會影響具有半透明 `modernUI.shellBackground` 的佈景主題。"
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "切換行周圍的區塊註解"
@@ -3818,11 +3818,11 @@
 			"manyUpdates": "{0} 個延伸模組有可用的更新。",
 			"noStoreForInstall": "無法安裝延伸模組 '{0}'，因為未啟用任何延伸模組市集。請在 [延伸模組: 管理市集...] 中啟用一個。",
 			"noStores": "未啟用任何市集。",
-			"notAvailable": "在 RSCode 中無法使用: {0}",
+			"notAvailable": "在 Nightwire 中無法使用: {0}",
 			"oneUpdate": "1 個延伸模組有可用的更新。",
 			"profileNotInstalled": "設定檔中未安裝的延伸模組:\n{0}",
 			"publisherOnRegistry": "{1} 上的 {0}",
-			"recommends": "RSCode 建議使用來自 '{1}' 的 '{0}' 延伸模組。",
+			"recommends": "Nightwire 建議使用來自 '{1}' 的 '{0}' 延伸模組。",
 			"registryChanged": "安裝期間登錄已變更。請重新選取延伸模組。",
 			"signaturesOff": "市集 '{0}' 不再檢查簽章: 其延伸模組會在未檢查簽章的情況下安裝。",
 			"signedCatalog": "登錄 '{0}' 已簽署目錄。請另外檢閱發行者。",

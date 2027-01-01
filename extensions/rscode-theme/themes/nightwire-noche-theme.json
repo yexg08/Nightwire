@@ -299,7 +299,7 @@
 		"terminalCommandDecoration.successBackground": "#26a560",
 		"terminalCommandDecoration.errorBackground": "#ee316d",
 		"terminalStickyScrollHover.background": "#181130",
-		"testing.iconPassed": "#26a560",
+		"testing.iconPassed": "#86eabb",
 		"debugView.exceptionLabelBackground": "#b80049",
 		"debugIcon.breakpointCurrentStackframeForeground": "#f8b154",
 		"debugIcon.startForeground": "#26a560",

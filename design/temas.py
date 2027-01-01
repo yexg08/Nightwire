@@ -160,6 +160,8 @@ def chrome(p):
         'editor.selectionBackground': wire + '55',
         'editor.inactiveSelectionBackground': wire + '30',
         'editor.lineHighlightBackground': raised + '80',
+        # el punto verde de la barra inferior cuando no hay problemas
+        'testing.iconPassed': p['ok'],
         'errorForeground': p['bad'],
         'editorError.foreground': p['bad'],
         'editorWarning.foreground': p['warn'],
@@ -240,7 +242,7 @@ def main():
     path = FOLDER / 'package.json'
     package = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=OrderedDict)
     contributes = package['contributes']
-    others = [theme for theme in contributes['themes'] if not theme['id'].startswith('Nightwire')]
+    others = [theme for theme in contributes['themes'] if not theme['path'].startswith('./themes/nightwire-')]
     contributes['themes'] = [
         {'label': p['label'], 'id': p['label'], 'uiTheme': p['ui'], 'path': f'./themes/nightwire-{name}-theme.json'}
         for name, p in PALETTES.items()

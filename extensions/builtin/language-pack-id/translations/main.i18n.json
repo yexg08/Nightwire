@@ -8,13 +8,13 @@
 	"version": "1.0.0",
 	"contents": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: toko ekstensi, yang dicari bersama dan ditanyai tentang suatu ekstensi dalam urutan ini. Ekstensi yang terinstal hanya diperbarui dari toko asalnya. Toko produk tercantum secara default: entri dengan `id` salah satunya hanya mengubah bidang yang disebutkan, dan `\"enabled\": false` menonaktifkannya. Entri lain menambahkan toko serta memerlukan `type` dan `url`. Gunakan **Pindahkan ke Atas** dan **Pindahkan ke Bawah** di **Ekstensi: Kelola Toko...** untuk mengatur prioritas. Toko aktif pertama yang memiliki ekstensi yang diminta akan digunakan. Toko produk yang tidak ada dalam daftar ini berada di urutan pertama.",
-			"window.appIcon": "RSCode: tampilan ikon Dock. Ikon mengikuti tampilan terang atau gelap sistem; Finder dan Launchpad tetap memakai ikon default.",
+			"extensions.stores": "Nightwire: toko ekstensi, yang dicari bersama dan ditanyai tentang suatu ekstensi dalam urutan ini. Ekstensi yang terinstal hanya diperbarui dari toko asalnya. Toko produk tercantum secara default: entri dengan `id` salah satunya hanya mengubah bidang yang disebutkan, dan `\"enabled\": false` menonaktifkannya. Entri lain menambahkan toko serta memerlukan `type` dan `url`. Gunakan **Pindahkan ke Atas** dan **Pindahkan ke Bawah** di **Ekstensi: Kelola Toko...** untuk mengatur prioritas. Toko aktif pertama yang memiliki ekstensi yang diminta akan digunakan. Toko produk yang tidak ada dalam daftar ini berada di urutan pertama.",
+			"window.appIcon": "Nightwire: tampilan ikon Dock. Ikon mengikuti tampilan terang atau gelap sistem; Finder dan Launchpad tetap memakai ikon default.",
 			"window.appIcon.bars": "Tiga bilah gradien miring, menjorok seperti baris kode, di atas latar belakang hitam.",
 			"window.appIcon.barsCream": "Tiga bilah di atas latar belakang krem, hitam dalam mode gelap.",
-			"window.appIcon.default": "Ikon RSCode: kursor blok miring dengan dua mata di atas latar belakang oranye.",
-			"window.glass.blur": "RSCode: **kekuatan keburaman** KWin (Pengaturan Sistem → Efek Desktop → Buram, `1` hingga `15`) saat tema kaca aktif. Nilai lebih rendah berarti lebih sedikit buram; `0` tidak mengubah pengaturan desktop. Nilai desktop sendiri kembali saat penimpaan berakhir. Hanya KDE Plasma.",
-			"window.glass.opacity": "RSCode: persentase transparansi tema kaca yang dipertahankan jendela. `100` mempertahankan warna tema; nilai lebih rendah membuat desktop di balik keburaman lebih terlihat. Hanya memengaruhi tema dengan `modernUI.shellBackground` yang tembus cahaya."
+			"window.appIcon.default": "Ikon Nightwire: kursor blok miring dengan dua mata di atas latar belakang oranye.",
+			"window.glass.blur": "Nightwire: **kekuatan keburaman** KWin (Pengaturan Sistem → Efek Desktop → Buram, `1` hingga `15`) saat tema kaca aktif. Nilai lebih rendah berarti lebih sedikit buram; `0` tidak mengubah pengaturan desktop. Nilai desktop sendiri kembali saat penimpaan berakhir. Hanya KDE Plasma.",
+			"window.glass.opacity": "Nightwire: persentase transparansi tema kaca yang dipertahankan jendela. `100` mempertahankan warna tema; nilai lebih rendah membuat desktop di balik keburaman lebih terlihat. Hanya memengaruhi tema dengan `modernUI.shellBackground` yang tembus cahaya."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Alihkan Komentar Blok di Sekitar Baris"
@@ -81,11 +81,11 @@
 			"manyUpdates": "{0} ekstensi memiliki pembaruan yang tersedia.",
 			"noStoreForInstall": "Ekstensi '{0}' tidak dapat diinstal karena tidak ada toko ekstensi yang diaktifkan. Aktifkan salah satu di Ekstensi: Kelola Toko...",
 			"noStores": "Tidak ada toko yang diaktifkan.",
-			"notAvailable": "Tidak tersedia di RSCode: {0}",
+			"notAvailable": "Tidak tersedia di Nightwire: {0}",
 			"oneUpdate": "1 ekstensi memiliki pembaruan yang tersedia.",
 			"profileNotInstalled": "Ekstensi profil yang tidak terinstal:\n{0}",
 			"publisherOnRegistry": "{0} di {1}",
-			"recommends": "RSCode merekomendasikan ekstensi '{0}' dari '{1}'.",
+			"recommends": "Nightwire merekomendasikan ekstensi '{0}' dari '{1}'.",
 			"registryChanged": "Registri berubah saat menginstal. Pilih ekstensi lagi.",
 			"signaturesOff": "Toko '{0}' tidak lagi memeriksa tanda tangan: ekstensinya diinstal tanpa pemeriksaan tanda tangan.",
 			"signedCatalog": "Registri '{0}' menandatangani katalog. Tinjau penerbit secara terpisah.",

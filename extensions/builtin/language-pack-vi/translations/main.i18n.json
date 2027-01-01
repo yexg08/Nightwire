@@ -8,13 +8,13 @@
 	"version": "1.0.0",
 	"contents": {
 		"rscode/configuration": {
-			"extensions.stores": "RSCode: các cửa hàng tiện ích mở rộng, được tìm kiếm cùng nhau và được hỏi về một tiện ích mở rộng theo thứ tự này. Tiện ích mở rộng đã cài đặt chỉ cập nhật từ cửa hàng nơi nó được lấy về. Các cửa hàng của sản phẩm được liệt kê theo mặc định: một mục có `id` của một trong số đó chỉ thay đổi các trường được nêu, và `\"enabled\": false` sẽ tắt cửa hàng đó. Mọi mục khác thêm một cửa hàng và cần có `type` và `url`. Dùng **Di chuyển lên** và **Di chuyển xuống** trong **Tiện ích mở rộng: Quản lý cửa hàng...** để đặt mức ưu tiên. Cửa hàng đầu tiên được bật có tiện ích mở rộng được yêu cầu sẽ được dùng. Các cửa hàng của sản phẩm không có trong danh sách này đứng đầu.",
-			"window.appIcon": "RSCode: giao diện của biểu tượng trên Dock. Biểu tượng theo giao diện sáng hoặc tối của hệ thống; Finder và Launchpad giữ biểu tượng mặc định.",
+			"extensions.stores": "Nightwire: các cửa hàng tiện ích mở rộng, được tìm kiếm cùng nhau và được hỏi về một tiện ích mở rộng theo thứ tự này. Tiện ích mở rộng đã cài đặt chỉ cập nhật từ cửa hàng nơi nó được lấy về. Các cửa hàng của sản phẩm được liệt kê theo mặc định: một mục có `id` của một trong số đó chỉ thay đổi các trường được nêu, và `\"enabled\": false` sẽ tắt cửa hàng đó. Mọi mục khác thêm một cửa hàng và cần có `type` và `url`. Dùng **Di chuyển lên** và **Di chuyển xuống** trong **Tiện ích mở rộng: Quản lý cửa hàng...** để đặt mức ưu tiên. Cửa hàng đầu tiên được bật có tiện ích mở rộng được yêu cầu sẽ được dùng. Các cửa hàng của sản phẩm không có trong danh sách này đứng đầu.",
+			"window.appIcon": "Nightwire: giao diện của biểu tượng trên Dock. Biểu tượng theo giao diện sáng hoặc tối của hệ thống; Finder và Launchpad giữ biểu tượng mặc định.",
 			"window.appIcon.bars": "Ba thanh nghiêng chuyển màu, thụt lề như các dòng mã, trên nền đen.",
 			"window.appIcon.barsCream": "Ba thanh trên nền màu kem, nền đen ở chế độ tối.",
-			"window.appIcon.default": "Biểu tượng RSCode: con trỏ khối nghiêng có hai mắt trên nền cam.",
-			"window.glass.blur": "RSCode: **độ mạnh làm mờ** của KWin (Cài đặt hệ thống → Hiệu ứng màn hình → Làm mờ, từ `1` đến `15`) khi một chủ đề kính đang hoạt động. Giá trị thấp hơn làm mờ ít hơn; `0` giữ nguyên cài đặt của màn hình. Giá trị riêng của màn hình được khôi phục khi việc ghi đè kết thúc. Chỉ dành cho KDE Plasma.",
-			"window.glass.opacity": "RSCode: phần trăm độ trong suốt vốn có của chủ đề kính mà cửa sổ giữ lại. `100` giữ nguyên màu của chủ đề; giá trị thấp hơn cho thấy nhiều hơn màn hình phía sau lớp mờ. Chỉ ảnh hưởng đến chủ đề có `modernUI.shellBackground` trong mờ."
+			"window.appIcon.default": "Biểu tượng Nightwire: con trỏ khối nghiêng có hai mắt trên nền cam.",
+			"window.glass.blur": "Nightwire: **độ mạnh làm mờ** của KWin (Cài đặt hệ thống → Hiệu ứng màn hình → Làm mờ, từ `1` đến `15`) khi một chủ đề kính đang hoạt động. Giá trị thấp hơn làm mờ ít hơn; `0` giữ nguyên cài đặt của màn hình. Giá trị riêng của màn hình được khôi phục khi việc ghi đè kết thúc. Chỉ dành cho KDE Plasma.",
+			"window.glass.opacity": "Nightwire: phần trăm độ trong suốt vốn có của chủ đề kính mà cửa sổ giữ lại. `100` giữ nguyên màu của chủ đề; giá trị thấp hơn cho thấy nhiều hơn màn hình phía sau lớp mờ. Chỉ ảnh hưởng đến chủ đề có `modernUI.shellBackground` trong mờ."
 		},
 		"rscode/editor/comment": {
 			"blockCommentLines": "Bật/tắt chú thích khối quanh các dòng"
@@ -81,11 +81,11 @@
 			"manyUpdates": "{0} tiện ích mở rộng có bản cập nhật.",
 			"noStoreForInstall": "Không thể cài đặt tiện ích mở rộng '{0}' vì không có cửa hàng tiện ích mở rộng nào được bật. Hãy bật một cửa hàng trong Tiện ích mở rộng: Quản lý cửa hàng...",
 			"noStores": "Không có cửa hàng nào được bật.",
-			"notAvailable": "Không có trong RSCode: {0}",
+			"notAvailable": "Không có trong Nightwire: {0}",
 			"oneUpdate": "1 tiện ích mở rộng có bản cập nhật.",
 			"profileNotInstalled": "Các tiện ích mở rộng của hồ sơ chưa được cài đặt:\n{0}",
 			"publisherOnRegistry": "{0} trên {1}",
-			"recommends": "RSCode đề xuất tiện ích mở rộng '{0}' của '{1}'.",
+			"recommends": "Nightwire đề xuất tiện ích mở rộng '{0}' của '{1}'.",
 			"registryChanged": "Sổ đăng ký đã thay đổi trong khi cài đặt. Hãy chọn lại tiện ích mở rộng.",
 			"signaturesOff": "Cửa hàng '{0}' không còn kiểm tra chữ ký: các tiện ích mở rộng của cửa hàng này được cài đặt mà không kiểm tra chữ ký.",
 			"signedCatalog": "Sổ đăng ký '{0}' đã ký danh mục. Hãy xem xét riêng các nhà phát hành.",
